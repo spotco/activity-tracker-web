@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Calendar · Life &amp; Games</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/calendar.css">
+<script type="module" src="/calendar.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="/"><svg viewBox="0 0 16 13" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M2 0h2v2H2zm10 0h2v2h-2zM4 2h1v1h6V2h1v1h1v2h2v2h1v4h-2V8h-1v3H3V8H2v3H0V7h1V5h2V3h1zM2 11h3v2H2zm9 0h3v2h-3z"/><path fill="#12131d" d="M4 5h2v2H4zm6 0h2v2h-2zM6 8h4v1H6z"/></svg>Life &amp; Games</a>
+  <nav aria-label="Life and Games">
+    <a href="/calendar.html" aria-current="page"><i data-icon="calendar"></i>Calendar</a>
+    <a href="/dashboard.html#dashboard"><i data-icon="clock"></i>Time log</a>
+    <a href="/dashboard.html#journal"><i data-icon="book"></i>Journal</a>
+    <a href="/dashboard.html#games"><i data-icon="game"></i>Games</a>
+  </nav>
+  <div class="actions">
+    <button id="reload" title="Refresh tracker" aria-label="Refresh tracker"><i data-icon="refresh"></i></button>
+    <a id="profile" href="/dashboard.html#settings" aria-label="Tracker settings" title="Tracker settings"><i data-icon="user"></i></a>
+  </div>
+</div></header>
+<div id="message" role="status">Loading your calendar…</div>
+<main class="wrap" hidden>
+  <section class="calendar" aria-label="Activity calendar">
+    <div class="horizon">
+      <canvas aria-hidden="true" width="440" height="72"></canvas>
+      <div class="controls">
+        <h1><button id="jump" title="Jump to month"><span id="month"></span> <span id="year"></span><i data-icon="down"></i></button></h1>
+        <div class="step">
+          <button id="back" aria-label="Previous month"><i data-icon="left"></i></button>
+          <button id="today">Today</button>
+          <button id="forward" aria-label="Next month"><i data-icon="right"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="weekdays" id="weekdays"></div>
+    <div id="weeks" tabindex="0" aria-label="Calendar weeks. Scroll for other dates, use arrow keys to move between days and Enter for details."></div>
+    <section class="weekAgenda" aria-labelledby="week-agenda-title">
+      <div class="row"><h2 id="week-agenda-title"><i data-icon="calendar"></i>Week agenda</h2><span id="week-agenda-range"></span></div>
+      <p class="agendaNote">Only days with saved records are shown; missing dates are unknown.</p>
+      <div id="week-agenda-days"></div>
+    </section>
+    <div class="legend"><a class="link mobileLink" href="#upcoming">Upcoming</a><span><i data-icon="book"></i>Journal</span><span><i data-icon="flag"></i>Deadline</span><span><b>~</b>Estimated</span><span><i data-icon="check"></i>Completed</span></div>
+  </section>
+  <aside>
+    <section class="summary">
+      <div class="row"><h2><i data-icon="chart"></i>Tracked time</h2>
+        <label class="range"><select id="period" aria-label="Time summary period"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="28">Last 28 days</option><option value="visible">On screen</option></select><i data-icon="down"></i></label>
+      </div>
+      <div id="summary"></div>
+    </section>
+    <section class="weekReview" aria-labelledby="week-review-title">
+      <div class="row weekReviewHead">
+        <h2 id="week-review-title"><i data-icon="chart"></i>Week review</h2>
+        <div class="weekNav" role="group" aria-label="Choose week to review">
+          <button id="review-prev" aria-label="Previous week" title="Previous week"><i data-icon="left"></i></button>
+          <span id="review-range" aria-live="polite"></span>
+          <button id="review-next" aria-label="Next week" title="Next week"><i data-icon="right"></i></button>
+        </div>
+      </div>
+      <div id="week-review"></div>
+    </section>
+    <section class="upcoming" id="upcoming">
+      <div class="row"><h2><i data-icon="flag"></i>Upcoming</h2><button class="link" id="all">View all</button></div>
+      <div id="deadlines"></div>
+    </section>
+  </aside>
+</main>
+<div id="peek" role="tooltip" hidden></div>
+<dialog id="detail" aria-labelledby="heading"><div class="dialogTop"><h2 id="heading"></h2><button id="close" aria-label="Close"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+</body></html>

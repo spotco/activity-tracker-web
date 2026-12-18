@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Calendar · Life &amp; Games</title>
-<link rel="icon" href="/favicon.svg">
+<title>Activity Tracker · Calendar</title>
+<link rel="icon" type="image/png" href="/spotco-icon.png">
 <link rel="stylesheet" href="/calendar.css">
 <script type="module" src="/calendar.js"></script>
 </head>
 <body>
 <header><div class="wrap top">
-  <a class="brand" href="/"><svg viewBox="0 0 16 13" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M2 0h2v2H2zm10 0h2v2h-2zM4 2h1v1h6V2h1v1h1v2h2v2h1v4h-2V8h-1v3H3V8H2v3H0V7h1V5h2V3h1zM2 11h3v2H2zm9 0h3v2h-3z"/><path fill="#12131d" d="M4 5h2v2H4zm6 0h2v2h-2zM6 8h4v1H6z"/></svg>Life &amp; Games</a>
-  <nav aria-label="Life and Games">
+  <a class="brand" href="/"><img src="/spotco-icon.png" width="26" height="24" alt="" aria-hidden="true">Activity Tracker</a>
+  <nav aria-label="Activity Tracker">
     <a href="/calendar.html" aria-current="page"><i data-icon="calendar"></i>Calendar</a>
     <a href="/dashboard.html#dashboard"><i data-icon="clock"></i>Time log</a>
     <a href="/dashboard.html#journal"><i data-icon="book"></i>Journal</a>
@@ -27,7 +27,11 @@
 <main class="wrap" hidden>
   <section class="calendar" aria-label="Activity calendar">
     <div class="horizon">
-      <canvas aria-hidden="true" width="440" height="72"></canvas>
+      <img id="panorama" alt="" fetchpriority="high">
+      <div class="artActions">
+        <button id="gallery" title="Choose calendar artwork" aria-label="Choose calendar artwork" aria-haspopup="dialog"></button>
+        <button id="shuffle" title="Next banner" aria-label="Next banner"><i data-icon="shuffle"></i></button>
+      </div>
       <div class="controls">
         <h1><button id="jump" title="Jump to month"><span id="month"></span> <span id="year"></span><i data-icon="down"></i></button></h1>
         <div class="step">

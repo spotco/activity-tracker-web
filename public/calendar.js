@@ -1,6 +1,7 @@
 import { addDays, localDate } from "./core.js";
 import { buildIndex, groups, groupFor, intentions, weekBuckets, summarizeWeek, weekOf, nextMonth, format, duration } from "./calendar-model.js";
-import { paint } from "./nightscape.js";
+import { catalog } from "./art-catalog.js";
+import { titles, games, apps, dayArt, recordArt, identify, nextVisit, scene, portrait, launchOrder, calendarCoverOverrides } from "./calendar-art.js";
 
 const $ = id => document.getElementById(id);
 const paths = {
@@ -10,6 +11,7 @@ const paths = {
   game:'M7 6h10q3 0 4 6l1 5q0 4-4 1l-2-2H8l-2 2q-4 3-4-1l1-5q1-6 4-6ZM6 11h4m-2-2v4m7-1h.2m2.3-2h.2',
   refresh:'M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5m-4 6a8 8 0 0 0 14 3l3-3m0 5v-5h-5',
   flag:'M5 21V4c5-5 9 5 15 0v10c-6 5-10-5-15 0',
+  shuffle:"M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3",
   chart:'M4 20v-6m5 6V8m6 12V4m5 16V10',
   check:'m4 12 5 5L20 6', x:'M6 6l12 12M6 18 18 6',
   left:'m15 6-6 6 6 6', right:'m9 6 6 6-6 6',down:'m6 9 6 6 6-6',
@@ -17,7 +19,7 @@ const paths = {
 };
 const icon = name => `<svg class="icon i-${name}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML = icon(el.dataset.icon));
-paint(document.querySelector("canvas"));
+
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const shortDate = date => format(date,{month:"short",day:"numeric"});
 const fullDate = date => format(date,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
@@ -31,6 +33,67 @@ const entryLabel = (entry, featured=false) => {
   return featured && typeof caption === "string" && caption.trim()
     ? caption.trim() : entry.subject.split(" — ")[0];
 };
+const visit = nextVisit();
+const dateSeed = date => visit + Math.floor(Date.parse(date)/86400000);
+const titleOf = key => titles[key][0];
+function avatar(key, alternate=false, extraClass="") {
+  return key ? `<img class="portrait${extraClass}" width="20" height="20" alt="" title="${esc(titleOf(key))}" loading="lazy" src="${portrait(key,alternate)}">` : "";
+}
+const mark = (record,fallback="") => avatar(recordArt(record)[0]) || fallback;
+const sceneImg = (key, seed, thumb=true) =>
+  `<img class="scene" alt="" loading="lazy" decoding="async" src="${scene(key,seed,thumb)}">`;
+
+// Banner selection is cosmetic and never writes to the tracker.
+let turn=visit, bannerKey, bannerIndex;
+function banner(key,slot) {
+  bannerKey=key;
+  bannerIndex=slot%catalog[key].scenes.length;
+  $("panorama").src=scene(key,bannerIndex);
+  $("gallery").innerHTML=avatar(key,true)+`<span>${esc(titleOf(key))}</span>${icon("down")}`;
+  $("gallery").setAttribute("aria-label","Choose artwork · "+titleOf(key));
+}
+function cycleBanner() {
+  const key=launchOrder[turn%launchOrder.length];
+  banner(key, Math.floor(turn/launchOrder.length));
+  turn++;
+}
+function galleryGrid(key) {
+  return catalog[key].scenes.map((_,i)=>
+    `<button class="choice" data-scene="${i}" aria-label="Use ${esc(titleOf(key))} scene ${i+1}" aria-pressed="${key===bannerKey&&i===bannerIndex}">${sceneImg(key,i)}</button>`
+  ).join("");
+}
+$("shuffle").onclick=cycleBanner;
+$("gallery").onclick=()=>{
+  const options=group=>Object.keys(group).filter(k=>catalog[k]).map(k=>
+    `<option value="${k}" ${k===bannerKey?"selected":""}>${esc(titleOf(k))}</option>`).join("");
+  show("Choose a banner",`<label class="artPicker">Game or app<select id="collection">
+    <optgroup label="Games">${options(games)}</optgroup>
+    <optgroup label="Apps">${options(apps)}</optgroup></select>${icon("down")}</label>
+    <div id="choices">${galleryGrid(bannerKey)}</div>`);
+  $("collection").onchange=e=>{$("choices").innerHTML=galleryGrid(e.target.value)};
+  $("choices").onclick=e=>{
+    const tile=e.target.closest("[data-scene]");
+    if(!tile)return;
+    banner($("collection").value, Number(tile.dataset.scene));
+    closeDialog(false);
+  };
+};
+cycleBanner();
+
+function coverPicture(key,date) {
+  const override=calendarCoverOverrides[date];
+  const seed=override?.key===key ? override.scene : dateSeed(date);
+  return sceneImg(key,seed,false)+
+    `<span class="coverTitle">${avatar(key)}${esc(titleOf(key))}</span>`;
+}
+function dayCover(date,day,detail=false) {
+  const {cover,keys}=dayArt(day);
+  if(!cover)return "";
+  return `<div class="dayCover">${coverPicture(cover,date)}</div>`+
+    (detail&&keys.length>1 ? `<div class="dayStrip" role="group" aria-label="Artwork for this day">${keys.map(key=>
+      `<button data-art="${key}" aria-label="Show ${esc(titleOf(key))} artwork" aria-pressed="${key===cover}">${avatar(key)}</button>`
+    ).join("")}</div>` : "");
+}
 function orderJournal(entries) {
   const featured=entries.filter(entry=>entry.customFields?.calendar_highlight===true);
   return featured.length ? [...featured,...entries.filter(entry=>entry.customFields?.calendar_highlight!==true)] : entries;
@@ -101,9 +164,9 @@ function renderWeekAgenda() {
       d.deadlines.length?plural(d.deadlines.length,"open deadline"):"",d.done.length?plural(d.done.length,"completed item"):""]
       .filter(Boolean).join(" · ");
     const previews=[
-      ...journal.slice(0,2).map(e=>`<span class="agendaItem journalItem">${icon("book")}<span>${esc(entryLabel(e,featured(e)))}</span></span>`),
-      ...d.timed.slice(0,1).map(e=>`<span class="agendaItem timedItem">${color(groupFor(e))}<span>${esc(e.subject)}${e.minutes?` · ${duration(e.minutes)}`:""}</span></span>`),
-      ...d.deadlines.slice(0,2).map(item=>`<span class="agendaItem deadlineItem">${icon("flag")}<span>${esc(estimation(item)+shortGame(item.game)+": "+item.title)}</span></span>`),
+      ...journal.slice(0,2).map(e=>`<span class="agendaItem journalItem">${mark(e,icon("book"))}<span>${esc(entryLabel(e,featured(e)))}</span></span>`),
+      ...d.timed.slice(0,1).map(e=>`<span class="agendaItem timedItem">${mark(e,color(groupFor(e)))}<span>${esc(e.subject)}${e.minutes?` · ${duration(e.minutes)}`:""}</span></span>`),
+      ...d.deadlines.slice(0,2).map(item=>`<span class="agendaItem deadlineItem">${mark(item,icon("flag"))}<span>${esc(estimation(item)+shortGame(item.game)+": "+item.title)}</span></span>`),
     ];
     return `<button type="button" class="agendaDay" data-agenda-date="${date}">
       <span class="agendaDate"><strong>${format(date,{weekday:"short"})}</strong><span>${format(date,{month:"short",day:"numeric"})}</span></span>
@@ -161,11 +224,13 @@ function renderWeekReview() {
     </details>`;
 }
 function deadlineLine(d, list=false) {
+  const key=identify(d.game)[0];
   const near=d.date===today ? "Today" : d.date===addDays(today,1) ? "Tomorrow" : "";
   const date=shortDate(d.date).split(" ");
   return `<button class="due" data-day="${esc(d.date)}" data-event="${esc(d.id)}">
+    ${key?sceneImg(key,dateSeed(d.date)+1+index.get(d.date).deadlines.indexOf(d)):""}
     <span class="badge ${near?'near':''}">${date[0]}<b>${date[1]}</b></span>
-    <span class="copy"><span class="game">${esc(d.game)}${near?`<em>${near}</em>`: ""}${estimation(d)?`<em class="${list?"estimatedTarget":""}">${list?"Estimated target date":"Est."}</em>`:""}${list && d.date.slice(0,4)!==today.slice(0,4)?' · '+d.date.slice(0,4):""}</span>
+    <span class="copy"><span class="game">${avatar(key)}${esc(d.game)}${near?`<em>${near}</em>`: ""}${estimation(d)?`<em class="${list?"estimatedTarget":""}">${list?"Estimated target date":"Est."}</em>`:""}${list && d.date.slice(0,4)!==today.slice(0,4)?' · '+d.date.slice(0,4):""}</span>
       <span class="dueTitle">${esc(d.title)}</span></span>${icon("right")}</button>`;
 }
 function dayCell(date) {
@@ -173,12 +238,16 @@ function dayCell(date) {
   const isToday = today===date, due=deadlines[0], number=Number(date.slice(-2));
   const deadlineGames=[...new Set(deadlines.map(item=>item.game).filter(Boolean))];
   const visibleDeadlineGames=deadlineGames.slice(0,2);
-  const extraDeadlineCount=Math.max(0,deadlines.length-1);
+  const extraDeadlineCount=Math.max(0,deadlines.length-visibleDeadlineGames.length);
   const estimatedDeadlines=deadlines.filter(estimation).length;
   const highlighted=orderJournal(journal), curated=journal.some(e=>e.customFields?.calendar_highlight===true);
   const highlights=highlighted.slice(0,2), hidden=journal.length-highlights.length;
   const primary=highlights[0] || (!journal.length?timed[0]:null), secondary=highlights[1];
-  const chip=(e, tail=0, second=false, featured=false)=>`<span class="highlight${second?' second':''}${featured?' curated':''}">${journal.length?icon("book"):color(groupFor(e))}<span>${esc(entryLabel(e,featured))}</span>${tail>0?`<small>+${tail}</small>`:""}</span>`;
+  const {cover,keys}=dayArt(day);
+  const labeled=[primary,due?null:secondary].filter(Boolean).map(e=>recordArt(e)[0]);
+  const others=[cover,...keys.filter(key=>games[key]&&key!==cover)]
+    .filter(key=>key&&!labeled.includes(key)).slice(0,3);
+  const chip=(e, tail=0, second=false, featured=false)=>`<span class="highlight${second?' second':''}${featured?' curated':''}">${mark(e,journal.length?icon("book"):color(groupFor(e)))}<span>${esc(entryLabel(e,featured))}</span>${tail>0?`<small>+${tail}</small>`:""}</span>`;
   const month=number===1 ? format(date,{month:"short"})+" " : "";
   const compact=minutes>=60 ? Math.floor(minutes/60)+":"+String(minutes%60).padStart(2,"0") : duration(minutes);
   const activities = [
@@ -187,13 +256,15 @@ function dayCell(date) {
     done.length?done.length+" completed":"", ...highlights.map(e=>entryLabel(e,curated)), primary?.subject, ...deadlineGames,
   ].filter(Boolean).join(", ");
   return `<button class="day${isToday?" current":""}${date>today?" future":""}" data-date="${date}" tabindex="${date===focusDate?0:-1}" aria-label="${esc(activities)}" ${isToday?'aria-current="date"':""}>
+    ${cover?sceneImg(cover,dateSeed(date)):""}
     <span class="dateLine"><span class="dateNumber${month?" first":""}">${month}${number}</span>
       ${done.length?icon("check"):""}${minutes?`<strong><span class="longTime">${duration(minutes)}</span><span class="shortTime">${compact}</span></strong>`:""}</span>
     ${bar(day,Math.max(480,minutes))}
+    ${cover?`<span class="artLine" aria-hidden="true">${avatar(cover,false," compactCover")}${others.map(k=>avatar(k)).join("")}</span>`:""}
     ${primary?chip(primary,highlights.length===1?hidden:0,false,curated):""}
     ${secondary?chip(secondary,hidden,true,curated):""}
     ${journal.length>1?`<small class="mobileCount">+${journal.length-1}</small>`:""}
-    ${due?`<span class="dueChip" title="${esc(deadlineGames.join(", "))}">${icon("flag")}${estimatedDeadlines?"~":""}${visibleDeadlineGames.map(game=>`<span>${esc(shortGame(game))}</span>`).join("")}${extraDeadlineCount?`<small>+${extraDeadlineCount}</small>`:""}</span>`:""}
+    ${due?`<span class="dueChip" title="${esc(deadlineGames.join(", "))}">${icon("flag")}${estimatedDeadlines?"~":""}${visibleDeadlineGames.map(game=>`<span>${esc(shortGame(game))}</span>`).join("")}${extraDeadlineCount?`<small class="wideDue">+${extraDeadlineCount}</small>`:""}${deadlines.length>1?`<small class="compactDue">+${deadlines.length-1}</small>`:""}</span>`:""}
   </button>`;
 }
 function title(month) {
@@ -272,12 +343,12 @@ function preview(el) {
     const journal=orderJournal(d.journal);
     const featured=journal.filter(e=>e.customFields?.calendar_highlight===true);
     const ordinary=journal.filter(e=>e.customFields?.calendar_highlight!==true);
-    const items=[...featured.map(e=>icon("book")+esc(entryLabel(e,true))),
-      ...d.deadlines.map(x=>icon("flag")+esc(estimation(x)+x.game+" · "+x.title)),
-      ...ordinary.map(e=>icon("book")+esc(entryLabel(e))),
-      ...d.timed.map(e=>color(groupFor(e))+esc(e.subject)+" · "+duration(e.minutes)),
+    const items=[...featured.map(e=>mark(e,icon("book"))+esc(entryLabel(e,true))),
+      ...d.deadlines.map(x=>mark(x,icon("flag"))+esc(estimation(x)+x.game+" · "+x.title)),
+      ...ordinary.map(e=>mark(e,icon("book"))+esc(entryLabel(e))),
+      ...d.timed.map(e=>mark(e,color(groupFor(e)))+esc(e.subject)+" · "+duration(e.minutes)),
       ...d.done.map(x=>icon("check")+esc(x.title))];
-    peek.innerHTML=`<strong>${fullDate(date)}</strong>${d.minutes?`<div>${duration(d.minutes)} tracked</div>${breakdown(d)}`:""}
+    peek.innerHTML=`${dayCover(date,d)}<strong>${fullDate(date)}</strong>${d.minutes?`<div>${duration(d.minutes)} tracked</div>${breakdown(d)}`:""}
       ${items.slice(0,4).map(x=>`<p>${x}</p>`).join("")}<footer>${items.length>4?"+"+(items.length-4)+" more · ":""}Open day for details</footer>`;
     peek.hidden=false;
     const r=el.getBoundingClientRect(), w=peek.offsetWidth, h=peek.offsetHeight;
@@ -362,7 +433,7 @@ function deadlineDetail(d) {
   const link=/^https?:\/\//i.test(d.sourceUrl||"") ?
     `<a class="link" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source${d.checkedOn?" · checked "+esc(d.checkedOn):""}</a>`:"";
   const target=estimation(d)?"Estimated target date":"Confirmed target date";
-  return `<article data-id="${esc(d.id)}"><div class="meta">${d.done?icon("check")+"Completed · ":icon("flag")}
+  return `<article data-id="${esc(d.id)}"><div class="meta">${mark(d)}${d.done?icon("check")+"Completed · ":icon("flag")}
     ${esc(d.game)} · ${estimation(d)?"Estimated":"Confirmed"} · ${d.priority==="hard"?"Hard":"Soft"}</div>
     <h4>${esc(d.title)}</h4><p class="deadlineTarget"><strong>${target}: ${esc(fullDate(d.date))}.</strong> This tracker records a date only; no exact cutoff time is implied.</p>
     <p>${esc(d.notes)}</p>${link}</article>`;
@@ -371,7 +442,9 @@ function entryDetail(e) {
   const id=groupFor(e);
   const name=state.categories?.find(c=>c.id===e.categoryId)?.name || groups[id];
   const extra=`${e.displacedActivity?`<p>Displaced ${esc(e.displacedActivity)}</p>`:""}${e.note?`<p>${esc(e.note)}</p>`:""}`;
-  const title=`<span class="session">${color(id)}<span>${esc(e.subject)}</span>${e.minutes?`<strong>${duration(e.minutes)}</strong>`:""}</span>
+  const related=recordArt(e).slice(1);
+  const details=related.length?`<div class="related">${related.map(key=>`<span>${avatar(key)}${esc(titleOf(key))}</span>`).join("")}</div>`:"";
+  const title=`<span class="session">${mark(e,color(id))}<span>${esc(e.subject)}</span>${e.minutes?`<strong>${duration(e.minutes)}</strong>`:""}</span>
     <span class="meta">${esc(name)} · ${esc(intentions[e.intention] || "Unclassified")}</span>`;
   const fields=e.customFields||{};
   const canFeature=!Number.isInteger(e.minutes)||e.minutes<=0;
@@ -380,7 +453,7 @@ function entryDetail(e) {
     <label class="featureCaption">Caption <input type="text" data-feature-caption maxlength="60" value="${esc(fields.calendar_caption||"")}" placeholder="Use entry title"></label>
     <button class="saveFeature" type="button" data-save-feature="${esc(e.id)}">Save</button>
     <span class="featureStatus" role="status"></span></div>`:"";
-  return `<details class="entryDetail" data-entry-id="${esc(e.id)}" open><summary>${title}</summary>${extra}${editor}</details>`;
+  return `<details class="entryDetail" data-entry-id="${esc(e.id)}" open><summary>${title}</summary>${details}${extra}${editor}</details>`;
 }
 async function saveFeature(id, button) {
   const editor=[...dialog.querySelectorAll("[data-feature-for]")].find(el=>el.dataset.featureFor===id);
@@ -444,12 +517,20 @@ function closeDialog(clearLink=true) {
 function openDay(date,eventId,options={}) {
   if(options.updatePermalink!==false)setDayPermalink(date,options.replace===true);
   const d=index.get(date);
-  show(fullDate(date), `${d.minutes?`<div class="number">${duration(d.minutes)} tracked</div>${bar(d)}${breakdown(d)}`:""}
+  show(fullDate(date), `${dayCover(date,d,true)}${d.minutes?`<div class="number">${duration(d.minutes)} tracked</div>${bar(d)}${breakdown(d)}`:""}
     ${d.deadlines.length?`<h3>Deadlines</h3>${d.deadlines.map(deadlineDetail).join("")}`:""}
     ${d.journal.length?`<h3>Journal · no time recorded</h3>${orderJournal(d.journal).map(entryDetail).join("")}`:""}
     ${d.timed.length?`<h3>Time log</h3>${d.timed.map(entryDetail).join("")}`:""}
     ${d.done.length?`<h3>Completed</h3>${d.done.map(deadlineDetail).join("")}`:""}
     ${!d.entries.length&&!d.deadlines.length&&!d.done.length?"<p>No entries or deadlines for this day.</p>":""}`);
+  const strip=dialog.querySelector(".dayStrip");
+  if(strip)strip.onclick=event=>{
+    const button=event.target.closest("[data-art]");
+    if(!button)return;
+    const key=button.dataset.art;
+    strip.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(button===b)));
+    dialog.querySelector(".dayCover").innerHTML=coverPicture(key,date);
+  };
   if(eventId)Array.from(dialog.querySelectorAll("article")).find(a=>a.dataset.id===eventId)?.scrollIntoView({block:"nearest"});
 }
 function picker() {

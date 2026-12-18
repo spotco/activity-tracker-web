@@ -1,4 +1,4 @@
-# Life & Games — Time & Rotation
+# Activity Tracker
 
 Private, mobile-friendly tracker for game time, planned sessions, dailies, progress notes, and live-service deadlines.
 
@@ -31,7 +31,7 @@ This project uses the supported Vinext Sites starter.
 
    node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/<migration>.sql
 
-5. In managed Work, use sites-preview start /workspace/sites/life-games for the local authenticated preview. The local preview identity is test-only and its database is separate from the hosted database.
+5. In managed Work, use sites-preview start /workspace/sites/activity-tracker for the local authenticated preview. The local preview identity is test-only and its database is separate from the hosted database.
 6. Run calculation and seed checks with `npm test`. Run local database persistence, edit/delete, isolation, merge, and restore smoke checks with `npm run test:db`. The database script uses Wrangler's local D1 only and cleans its synthetic test account on exit; do not put test records in the hosted account.
 
 public/dashboard.html keeps the original dashboard layout and styling. public/app.js is the UI; app/api/ owns authenticated reads and writes; public/core.js contains date and reporting calculations.
@@ -39,5 +39,7 @@ public/dashboard.html keeps the original dashboard layout and styling. public/ap
 The optional recommender remains deferred. The Site also exposes an authenticated MCP endpoint at `/mcp` for natural-language reads and writes against this same D1 database. Its tools require the caller identity Sites supplies and scope every operation to that user.
 
 ## Calendar
+
+**Adding artwork?** Follow [the three-step banner guide and inventory](CALENDAR_ART.md). Drop the WebP into the title folder, record its source and run `npm run art`.
 
 Open /calendar.html or select Calendar from the dashboard. See [the Luna6 handoff](CALENDAR_LUNA6.md) for behavior, next steps and verification.

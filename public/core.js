@@ -56,7 +56,7 @@ export function summarize(entries, days, today = localDate()) {
 
 export function validateBackup(value) {
   if (!value || typeof value !== "object" || Array.isArray(value) || Number(value.schemaVersion) !== 1) {
-    throw new Error("This is not a supported Life & Games backup (schema version 1).");
+    throw new Error("This is not a supported Activity Tracker backup (schema version 1).");
   }
   const fields = ["games", "dailies", "deadlines", "entries"];
   for (const field of fields) {

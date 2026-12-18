@@ -17,7 +17,7 @@ header{border-bottom:1px solid var(--border);background:#12141f}
 .top,.brand,nav,.actions,nav a,.row,h2,.step,.legend,.legend span,.range,.journalTotal,.dialogTop{display:flex;align-items:center}
 .top{height:72px;gap:clamp(28px,6vw,105px)}
 .brand{font-weight:730;font-size:1.25rem;letter-spacing:-.04em;gap:12px;white-space:nowrap}
-.brand svg{width:32px;color:var(--accent)}
+.brand img{width:32px;height:30px;object-fit:contain;image-rendering:pixelated}
 nav{height:100%;gap:clamp(15px,2.4vw,43px)}
 nav a{height:100%;color:var(--muted);gap:8px;font-weight:540;position:relative;font-size:.94rem}
 nav a[aria-current]{color:var(--accent)}
@@ -34,7 +34,7 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(326px,26vw,394p
 section,dialog,#peek{border:1px solid var(--border);background:var(--card);border-radius:16px;overflow:hidden;min-width:0}
 .calendar{display:flex;flex-direction:column;align-self:start}
 .horizon{height:clamp(124px,10.5vw,158px);position:relative;isolation:isolate;background:#1c1c34;display:flex;align-items:center}
-canvas,.horizon:after{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-2}
+#panorama,.horizon:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .horizon:after{content:"";background:linear-gradient(90deg,#191a30 0%,#1d1d37f5 20%,#211f4380 43%,transparent 66%);z-index:-1}
 .controls{padding:0 3.4%}
 #jump{display:flex;align-items:center;gap:.25em;letter-spacing:-.04em;font-size:clamp(1.7rem,2.4vw,2.45rem);line-height:1.1;font-weight:690}
@@ -214,8 +214,8 @@ summary:after{content:"+";position:absolute;right:0;top:0;color:var(--muted)}
   :root{--row:112px}.top{gap:26px}nav{gap:17px}.brand{font-size:1.1rem}.actions{gap:8px}
 }
 @media(max-width:760px){
-  .top{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.brand svg{width:26px}nav{order:3;width:100%;justify-content:space-between;height:46px;gap:0}nav a{font-size:.875rem;gap:4px}nav svg.icon{width:16px}
-  .horizon{height:112px}.horizon canvas{width:max(100%,530px);left:auto}
+  .top{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.brand img{width:26px;height:24px}nav{order:3;width:100%;justify-content:space-between;height:46px;gap:0}nav a{font-size:.875rem;gap:4px}nav svg.icon{width:16px}
+  .horizon{height:112px}
   .horizon:after{background:linear-gradient(90deg,#191a30 0%,#1d1d37c9 35%,transparent 74%)}
   #jump{font-size:1.45rem}.step{margin-top:12px}
   aside{display:flex;align-items:stretch;gap:12px}.upcoming{order:-1}
@@ -262,7 +262,7 @@ summary:after{content:"+";position:absolute;right:0;top:0;color:var(--muted)}
   :root{--row:86px}.day{padding:4px;gap:4px}.day .dateLine strong{letter-spacing:-.04em}
   .day .dueChip{font-size:.8rem;gap:1px;padding:2px}.dateLine{gap:0}
   nav svg.icon{display:none}.day .dateNumber{font-size:.8125rem}
-  .horizon canvas{width:130%;height:87%;top:auto}.horizon{background:#292451}.horizon:after{background:linear-gradient(90deg,#191a30 0%,#1d1d37da 33%,transparent 78%)}
+  .horizon{background:#292451}.horizon:after{background:linear-gradient(90deg,#191a30 0%,#1d1d37da 33%,transparent 78%)}
   #content{padding:0 16px 18px}.dialogTop{padding:12px 16px}
   .current .dateNumber{padding:0 4px}.day:has(.bar):has(.dueChip) .highlight{top:6px;right:3px}
   .featureEditor{grid-template-columns:1fr auto;padding:10px;gap:9px}.featureCaption{grid-template-columns:58px 1fr}
@@ -283,3 +283,120 @@ summary:after{content:"+";position:absolute;right:0;top:0;color:var(--muted)}
   .day .dateLine strong{font-size:.75rem;white-space:normal;line-height:1.1}.dateNumber{letter-spacing:-.06em}
   .legend span:nth-child(4){display:none}
 }
+
+/* Local artwork. Keep calendar controls, status and text on their own contrast layers. */
+.horizon{height:clamp(158px,13.5vw,205px);overflow:hidden}
+#panorama{left:auto;width:80%;object-position:50% 44%}
+.horizon:after{background:linear-gradient(90deg,#17182e 0%,#1c1b36 20%,#1e1b37b8 35%,transparent 66%),linear-gradient(0deg,#0d0e1c6b,transparent 36%)}
+.artActions{display:flex;gap:7px;position:absolute;right:16px;bottom:14px}
+.artActions button,.coverTitle{display:flex;align-items:center;gap:8px;background:#0c0f20cb;backdrop-filter:blur(12px);border:1px solid #ffffff38;border-radius:30px;font-weight:600;font-size:.875rem;padding:6px 11px 6px 6px;box-shadow:0 2px 8px #090b1a40}
+.artActions button:hover,.dayStrip button:hover{background:#363457}
+.artActions button:focus-visible,.dayStrip button:focus-visible{outline-offset:1px}
+#shuffle{padding:0;justify-content:center;width:38px;height:38px}
+#gallery .icon{width:14px}
+.portrait{object-fit:cover;border-radius:6px;vertical-align:middle;box-shadow:0 0 0 1px #ffffff28;flex:none}
+#gallery .portrait,.coverTitle .portrait{width:24px;height:24px;border-radius:50%}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-2}
+.day,.due,.dayCover,.choice{isolation:isolate;position:relative;overflow:hidden}
+.day:has(.scene):after,.due:has(.scene):after,.dayCover:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.day:has(.scene):after{background:linear-gradient(180deg,#090b1dd9,#1113253b 38%,#0c0d20d6 70%,#0f1023fa)}
+.day .scene{opacity:.86}
+.day.outside .scene{opacity:.55}
+.day:hover .scene,.day:focus-visible .scene{opacity:1}
+.day.current:before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px #b59bff;pointer-events:none}
+.day:has(.scene) .dateLine,.day:has(.scene) .highlight{color:white;text-shadow:0 1px 3px #050713,0 0 6px #050713}
+.day:has(.scene) .dateLine strong,.day:has(.scene):not(.current) .dateNumber{color:white}
+.day.current .dateNumber{text-shadow:none}
+.day .highlight .portrait,.game .portrait{width:17px;height:17px;border-radius:5px}
+.day .bar{box-shadow:0 0 0 1px #12132466}
+.day{gap:4px;padding:8px}
+.artLine{display:flex;gap:3px;margin-top:auto;min-height:0;align-items:end}
+.artLine .portrait{width:21px;height:21px;border:1px solid #ffffff6b;box-shadow:0 1px 4px #070819b8}
+.day:has(.dueChip) .highlight.second{display:none}
+.day .dueChip{background:#491e31ed;color:#ffcdc4;padding:3px 4px}
+.day:has(.scene) .mobileCount{color:#ffda99;text-shadow:0 1px 2px #161625}
+@media(min-width:761px){
+  :root{--row:clamp(126px,calc((100dvh - 375px)/5),166px)}
+  .compactCover,.compactDue{display:none}
+  .day:has(.dueChip):has(.bar) .artLine .portrait:nth-child(n+4){display:none}
+  .day:has(.highlight.second) .artLine .portrait{width:17px;height:17px}
+  .artLine .portrait{width:23px;height:23px}
+  .upcoming{order:1}.weekReview{order:2}
+}
+@media(min-width:761px) and (max-width:1200px){
+  .day{padding:6px;gap:3px}
+  .artLine .portrait:nth-child(n+4){display:none}
+  .day:has(.bar) .dateNumber.first{font-size:.82rem}
+  .day:has(.first) .longTime{display:none}.day:has(.first) .shortTime{display:inline}
+}
+.due:has(.scene){border-radius:10px;margin:8px 0;border:1px solid #ffffff19;gap:10px;padding:12px 9px;background:#111325}
+.due:has(.scene):after{background:linear-gradient(95deg,#101221fc,#101222df 47%,#10122270)}
+.due .scene{width:78%;left:auto}
+.due:has(.scene) .game,.due:has(.scene) .dueTitle,.due:has(.scene) .icon{color:white;text-shadow:0 1px 4px #080814}
+.due:has(.scene) .game{font-size:.875rem;font-weight:600}
+.due:has(.scene) .dueTitle{font-size:.875rem;font-weight:480}
+.due:has(.scene):hover{border-color:#b59bff}
+.due .badge{background:#22263cf0;width:41px}.due .badge.near{background:#4b2739}
+.due .icon{flex:none}
+.dayCover{height:164px;margin:0 -24px 14px;background:#202236}
+.dayCover:after{background:linear-gradient(0deg,#090c1a85,transparent 60%)}
+.coverTitle{position:absolute;bottom:12px;left:16px}
+.dayStrip{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.dayStrip button{padding:3px;border-radius:10px;display:flex;border:2px solid transparent}
+.dayStrip button[aria-pressed=true],.choice[aria-pressed=true]{border-color:var(--accent)}
+.dayStrip .portrait,.session .portrait{width:30px;height:30px}
+.session{align-items:flex-start}
+.session>span{min-width:0}
+#peek .dayCover{height:110px;margin:-18px -18px 13px}
+#peek .coverTitle{bottom:8px;left:10px;font-size:.8125rem;padding:4px 10px 4px 4px}
+#peek p .portrait{margin-right:7px}
+#peek .breakdown{gap:5px;margin:9px 0}
+.artPicker{display:grid;gap:6px;margin:16px 0;font-size:.9rem;color:var(--muted);position:relative}
+.artPicker select{color:var(--ink);padding:10px 32px 10px 12px}
+.artPicker .icon{position:absolute;right:10px;bottom:12px;pointer-events:none}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{aspect-ratio:16/9;border:2px solid transparent;border-radius:8px}
+.choice:hover{border-color:white}
+@media(max-width:760px){
+  .horizon{height:144px}
+  #panorama{width:100%;object-position:55% 45%}
+  .horizon:after{background:linear-gradient(90deg,#18172ff5,#17172dbf 31%,#18172910 85%)}
+  .artActions{bottom:9px;right:9px}
+  .day{padding:5px;gap:3px}
+  .day .artLine .portrait:not(:first-child),.day:has(.artLine) .highlight,.wideDue{display:none}
+  .day:has(.dueChip) .artLine{margin:auto 0 0}
+  .day .artLine{margin:auto 0 2px}
+  .day:has(.bar):has(.dueChip) .artLine{position:absolute;top:6px;right:5px}
+  .day:has(.bar):has(.dueChip) .artLine .portrait{width:16px;height:16px}
+  .day:has(.bar):has(.dueChip):has(.first) .artLine{display:none}
+  .day .dueChip{padding:2px 3px;font-size:.75rem}
+  .day:has(.scene) .dateLine strong{font-size:.75rem}
+}
+@media(max-width:560px){
+  .horizon{height:155px;align-items:flex-start}
+  .controls{padding-top:19px}
+  .artActions button{font-size:.8125rem;padding:4px 8px 4px 4px;gap:5px}
+  #shuffle{width:34px;height:34px}
+  .day{padding:4px}
+  .dayCover{height:130px}
+  .day:has(.bar):has(.dueChip) .artLine{right:3px}
+  .agendaItem .portrait{width:18px;height:18px}
+}
+@media(max-width:520px){.dayCover{margin-inline:-16px}}
+@media(max-height:580px){#peek .dayCover{display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .scene{transition:transform .25s ease,opacity .25s ease}
+  .day:hover .scene,.due:hover .scene,.choice:hover .scene{transform:scale(1.045)}
+}
+
+.related{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.related span{display:flex;gap:6px;align-items:center;color:#d6dcf4;font-size:.825rem;padding:3px 7px;background:#222638;border-radius:6px}
+.related .portrait{width:17px;height:17px}
+.day:has(.dueChip) .artLine{margin-top:auto}
+.day:has(.dueChip):has(.highlight) .artLine .portrait{width:18px;height:18px}
+@media(min-width:761px) and (max-width:1200px){
+ .dueChip:has(span+span){gap:3px;padding-inline:2px;font-size:.8rem}
+}
+.dueChip:has(span+span){gap:3px;font-size:.8rem}
+.highlight:has(.portrait):not(:has(.swatch)) .portrait{border:1px solid #ffffff30}
+.day .highlight.curated .portrait{box-shadow:0 0 0 1px var(--gold)}

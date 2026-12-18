@@ -18,7 +18,7 @@ const fieldTypes = ["short_text","long_text","integer","decimal","boolean","date
 const recordTypes = ["session","game","deadline","planned_session"] as const;
 const tier = { type: "string", enum: ["main", "secondary", "optional", "backlog", "future"] };
 const tools: Tool[] = [
-  { name: "get_tracker_state", description: "Read the full current Life & Games tracker: preferences, games, dailies, dated completions, plans, deadlines, and time entries.", inputSchema: object({}) },
+  { name: "get_tracker_state", description: "Read the full current Activity Tracker: preferences, games, dailies, dated completions, plans, deadlines, and time entries.", inputSchema: object({}) },
   { name: "list_sessions", description: "Search actual time and journal entries by dates, activity/category, intention, subject, displacement, and custom field values. Unknown-duration records remain separate.", inputSchema: object({ from: date("Inclusive start date."), to: date("Inclusive end date."), game: str("Exact or partial game name."), project: str("Exact or partial project/task name."), category: str("Category ID or legacy domain."), categoryId:str("Category ID."), intention, displacedActivity:str("Exact or partial displaced activity."), customFieldKey:str("Optional custom-field key filter."), customFieldValue:{}, limit: { type: "integer", minimum: 1, maximum: 500 }, offset: { type: "integer", minimum: 0 } }) },
   { name: "get_session", description: "Read one session by its stable ID.", inputSchema: object({ id: str("Stable session ID.") }, ["id"]) },
   { name: "create_session", description: "Create an actual session or journal entry. Choose a dynamic categoryId or use the legacy category. Supply a stable ID and reuse it on retries. customFields are validated by their definitions.", inputSchema: object({ id: str("Stable unique ID; reuse the same ID if retrying."), date: date("User-assigned logical activity date. Never inferred from timestamp fields."), minutes: nullableMinutes, category: str("Legacy domain or category ID."), categoryId:str("Dynamic category ID."), subject: str("Game, project, or activity."), intention, displacedActivity: str("What this displaced, if anything."), note: str("Optional note."), plannedSessionId: str("Optional linked planned-session ID."),customFields:{type:"object",description:"Map of defined session field keys to values."} }, ["id", "date", "subject", "intention"]) },
@@ -46,7 +46,7 @@ const tools: Tool[] = [
   { name: "get_preferences", description: "Read saved user preferences, including timezone, week start, days off, and day-boundary convention.", inputSchema: object({}) },
   { name: "update_preferences", description: "Update only supplied preference fields. Omitted fields are preserved.", inputSchema: object({ timezone: str("IANA timezone."), weekStartsOn: { type: "string", enum: ["monday", "sunday"] }, dayBoundary: str("How the user assigns sessions across dates."), daysOff: { type: "array", items: { type: "string", enum: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] } }, daysOffThrough: date("Optional end date for days-off preference.") }) },
   { name: "export_tracker_backup", description: "Export all tracker data in schemaVersion 1 JSON, suitable for import or archival.", inputSchema: object({}) },
-  { name: "import_tracker_backup", description: "Validate and merge a schemaVersion 1 backup using stable IDs. Existing records are preserved; duplicate IDs are ignored. This does not replace current data.", inputSchema: object({ data: { type: "object", description: "A complete or partial Life & Games backup (schemaVersion 1)." } }, ["data"]) },
+  { name: "import_tracker_backup", description: "Validate and merge an Activity Tracker schemaVersion 1 backup using stable IDs. Existing records are preserved; duplicate IDs are ignored. This does not replace current data.", inputSchema: object({ data: { type: "object", description: "A complete or partial Activity Tracker backup (schemaVersion 1)." } }, ["data"]) },
   { name: "check_data_integrity", description: "Check tracker record IDs, enum values, date and duration validity, linked plans, daily definitions, and duplicate IDs without changing data.", inputSchema: object({}) },
   { name: "list_categories", description: "List active categories and optionally archived categories, including parent hierarchy and legacy domain mappings.", inputSchema: object({includeArchived:{type:"boolean"}}) },
   { name: "get_category", description: "Read one category by stable ID.", inputSchema: object({id:str("Stable category ID.")},["id"]) },
@@ -407,7 +407,7 @@ async function callTool(name: string, a: Args, userId: string): Promise<unknown>
   if (name === "export_tracker_backup") return readState(userId);
   if (name === "import_tracker_backup") return importBackup(a.data,userId);
   if (name === "check_data_integrity") return checkIntegrity(userId);
-  throw new Error(`Unknown Life & Games tool: ${name}.`);
+  throw new Error(`Unknown Activity Tracker tool: ${name}.`);
 }
 
 async function importBackup(value: unknown, userId: string) {
@@ -452,10 +452,10 @@ export async function POST(request: Request) {
   if(method==="tools/list")return Response.json({jsonrpc:"2.0",id,result:{tools}},{headers:{"cache-control":"private, no-store"}});
   if(method!=="tools/call")return jsonRpcError(id,-32601,"Unknown MCP method.");
   const userId=request.headers.get("oai-authenticated-user-id"),email=request.headers.get("oai-authenticated-user-email");
-  if(!userId||!email)return jsonRpcError(id,-32001,"Sign in with ChatGPT and connect the private Life & Games app to access tracker data.");
+  if(!userId||!email)return jsonRpcError(id,-32001,"Sign in with ChatGPT and connect the private Activity Tracker app to access tracker data.");
   const params=(body.params&&typeof body.params==="object"?body.params:{}) as Args;
   const name=typeof params.name==="string"?params.name:"";
-  if(!tools.some(t=>t.name===name))return jsonRpcError(id,-32602,`Unknown tool '${name}'. Use tools/list to see available Life & Games tools.`);
+  if(!tools.some(t=>t.name===name))return jsonRpcError(id,-32602,`Unknown tool '${name}'. Use tools/list to see available Activity Tracker tools.`);
   try {
     await ensureDynamicSchema(userId);
     const result=await callTool(name,(params.arguments&&typeof params.arguments==="object"?params.arguments:{}) as Args,userId);
@@ -467,5 +467,5 @@ export async function POST(request: Request) {
 }
 
 export async function GET() {
-  return new Response("Life & Games MCP endpoint. Use authenticated JSON-RPC POST requests.",{status:405,headers:{allow:"POST","cache-control":"private, no-store"}});
+  return new Response("Activity Tracker MCP endpoint. Use authenticated JSON-RPC POST requests.",{status:405,headers:{allow:"POST","cache-control":"private, no-store"}});
 }

@@ -793,7 +793,7 @@ async function deleteDeadline(id) {
 function downloadBackup(value = data) {
   const blob = new Blob([JSON.stringify({
     schemaVersion: 1,
-    source: { name: "Life & Games private tracker", exportedAt: new Date().toISOString() },
+    source: { name: "Activity Tracker private tracker", exportedAt: new Date().toISOString() },
     preferences: value.preferences,
     games: value.games,
     dailies: value.dailies,
@@ -807,7 +807,7 @@ function downloadBackup(value = data) {
   }, null, 2)], { type: "application/json" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = "life_games_backup_" + localDate(TIME_ZONE) + ".json";
+  link.download = "activity_tracker_backup_" + localDate(TIME_ZONE) + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }

@@ -1,10 +1,10 @@
-# Life & Games calendar | Luna6 handoff
+# Activity Tracker calendar | Luna6 handoff
 
 ## What ships
 
 Calendar is now the landing page at `/` and is also available directly at `/calendar.html`. `/dashboard.html` remains available for the time log, journal, games and setup. ChatGPT remains the primary logger. The calendar reads the live tracker and offers a focused edit for highlighting an untimed journal entry and setting its short caption. It refreshes when the tab returns to the foreground or the user selects Refresh. A `?date=YYYY-MM-DD` link opens that day's detail and participates in browser back/forward navigation. On phone widths, a compact agenda lists only dates with saved records for the week centered in the calendar; blank dates are explicitly unknown. Leave the authenticated `/api/state` and `/mcp` routes, existing DB binding, audience and deployed site identity intact. No import, parallel database or new service is needed.
 
-- public/calendar.html and public/calendar.css own the layout, narrow-screen rules and native dialog. The pixel landscape in public/nightscape.js is purely decorative.
+- public/calendar.html and public/calendar.css own the layout, narrow-screen rules and native dialog. For images and aliases, start with [CALENDAR_ART.md](CALENDAR_ART.md).
 - public/calendar-model.js indexes the tracker once per refresh. It uses date strings assigned by the user and localDate from public/core.js. The API sends domain and categoryId. The MCP response may use category instead of domain. Preserve these differences.
 - public/calendar.js renders a moving 25-week buffer. Five weeks are visible, with today initially in the middle row. Last 7, 14 and 28 days are anchored to today. On screen measures the visible 35 days. Day bars fill at eight hours and show category proportions beyond that point. The summary bar is proportional to the selected period.
 - Session custom fields `calendar_highlight` (optional Boolean) and `calendar_caption` (optional short text, at most 60 characters) support explicit journal highlights. Only untimed journal entries expose the highlight editor; known-duration entries stay in the time log and no longer show an inert control. Featured entries lead their day's calendar cells, journal detail order and hover preview; captions replace only featured labels. Without a feature, the existing first two untimed subjects remain the fallback. The day detail editor saves through the authenticated action route without resaving the session itself.

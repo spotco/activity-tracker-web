@@ -170,7 +170,7 @@ function arrayField(data: RecordValue, key: string): unknown[] {
   return value;
 }
 function normalizeBackup(value: unknown) {
-  if (!isRecord(value) || Number(value.schemaVersion) !== 1) throw new Error("This is not a supported Life & Games backup (schema version 1).");
+  if (!isRecord(value) || Number(value.schemaVersion) !== 1) throw new Error("This is not a supported Activity Tracker backup (schema version 1).");
   const entries = arrayField(value, "entries").map(normalizeEntry);
   const gamesList = arrayField(value, "games").map(normalizeGame);
   const dailies = arrayField(value, "dailies").map(normalizeDaily);

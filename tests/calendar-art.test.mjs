@@ -12,15 +12,16 @@ test("Art sources, thumbnails, canonical titles and icons agree",()=>{
   for(const [key,assets] of Object.entries(catalog)){
     assert.equal(identify(titles[key][0])[0],key);
     for(const variant of [true,false]){
-      assert(existsSync("public"+portrait(key,variant)));
+      const toPublic = rel => "public/" + rel.replace(/^\.\//, "");
+      assert(existsSync(toPublic(portrait(key,variant))));
       const paths=assets.scenes.map((_,i)=>scene(key,i,variant));
       assert.equal(new Set(paths).size,paths.length);
-      assert(paths.every(path=>existsSync("public"+path)));
+      assert(paths.every(path=>existsSync(toPublic(path))));
       assert.equal(scene(key,paths.length,variant),paths[0]);
     }
   }
   for (const key of launchOrder) assert(catalog[key].scenes.length>=6);
-  for(const g of JSON.parse(readFileSync("data/life_games_seed.json")).games)assert(identify(g.name).length,g.name);
+  for(const g of JSON.parse(readFileSync("data/meta.json")).games)assert(identify(g.name).length,g.name);
 });
 test("Resolve project names, aliases and multi-title records without substring collisions",()=>{
   assert.deepEqual(identify("RoBeats × Soundspace — Cursor development"),["robeats","soundspace","cursor"]);

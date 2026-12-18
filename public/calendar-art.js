@@ -77,11 +77,11 @@ export function dayArt(day) {
 export function scene(key, seed, thumb=false) {
   const set=catalog[key], i=seed%set.scenes.length;
   const file=thumb ? "thumbs/"+set.thumbs[i] : set.scenes[i];
-  return "/art/"+key+"/"+file+".webp";
+  return "./art/"+key+"/"+file+".webp";
 }
 export function portrait(key,alt=false) {
-  if (key==="soc") return "/art/soc/icon.webp";
-  return "/art/"+key+"/icon"+(alt&&catalog[key].alternate?"2":"")+".webp";
+  if (key==="soc") return "./art/soc/icon.webp";
+  return "./art/"+key+"/icon"+(alt&&catalog[key].alternate?"2":"")+".webp";
 }
 export const launchOrder = ["genshin","soc","aniimo","uma","crimson","pokopia","robeats","hsr","heart","hki","ffxiv"];
 // Keep a single number locally. A refresh within the page never rerolls a scene.

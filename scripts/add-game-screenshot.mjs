@@ -35,7 +35,7 @@ if (existsSync(target)) {
   process.exit(2);
 }
 
-const publicUrl = `https://activity-tracker.spotcos.chatgpt.site/art/${key}/${filename}`;
+const publicUrl = `https://spotco.github.io/life-games-time-rotation/art/${key}/${filename}`;
 const catalogPath = path.join(root, "public/art-catalog.js");
 const oldCatalog = readFileSync(catalogPath);
 try {

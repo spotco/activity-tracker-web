@@ -7,15 +7,12 @@ const $ = id => document.getElementById(id);
 const paths = {
   calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 15h1m5 0h1',
   book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
-  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
-  game:'M7 6h10q3 0 4 6l1 5q0 4-4 1l-2-2H8l-2 2q-4 3-4-1l1-5q1-6 4-6ZM6 11h4m-2-2v4m7-1h.2m2.3-2h.2',
   refresh:'M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5m-4 6a8 8 0 0 0 14 3l3-3m0 5v-5h-5',
   flag:'M5 21V4c5-5 9 5 15 0v10c-6 5-10-5-15 0',
   shuffle:"M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3",
   chart:'M4 20v-6m5 6V8m6 12V4m5 16V10',
   check:'m4 12 5 5L20 6', x:'M6 6l12 12M6 18 18 6',
   left:'m15 6-6 6 6 6', right:'m9 6 6 6-6 6',down:'m6 9 6 6 6-6',
-  user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M5 21v-2q0-5 7-5t7 5v2',
 };
 const icon = name => `<svg class="icon i-${name}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML = icon(el.dataset.icon));
@@ -446,41 +443,7 @@ function entryDetail(e) {
   const details=related.length?`<div class="related">${related.map(key=>`<span>${avatar(key)}${esc(titleOf(key))}</span>`).join("")}</div>`:"";
   const title=`<span class="session">${mark(e,color(id))}<span>${esc(e.subject)}</span>${e.minutes?`<strong>${duration(e.minutes)}</strong>`:""}</span>
     <span class="meta">${esc(name)} · ${esc(intentions[e.intention] || "Unclassified")}</span>`;
-  const fields=e.customFields||{};
-  const canFeature=!Number.isInteger(e.minutes)||e.minutes<=0;
-  const editor=canFeature?`<div class="featureEditor" data-feature-for="${esc(e.id)}">
-    <label class="featureCheck"><input type="checkbox" data-feature-toggle ${fields.calendar_highlight===true?"checked":""}>Feature on calendar</label>
-    <label class="featureCaption">Caption <input type="text" data-feature-caption maxlength="60" value="${esc(fields.calendar_caption||"")}" placeholder="Use entry title"></label>
-    <button class="saveFeature" type="button" data-save-feature="${esc(e.id)}">Save</button>
-    <span class="featureStatus" role="status"></span></div>`:"";
-  return `<details class="entryDetail" data-entry-id="${esc(e.id)}" open><summary>${title}</summary>${details}${extra}${editor}</details>`;
-}
-async function saveFeature(id, button) {
-  const editor=[...dialog.querySelectorAll("[data-feature-for]")].find(el=>el.dataset.featureFor===id);
-  const entry=state.entries.find(el=>el.id===id);
-  if(!editor||!entry||(Number.isInteger(entry.minutes)&&entry.minutes>0))return;
-  const highlighted=editor.querySelector("[data-feature-toggle]").checked;
-  const caption=editor.querySelector("[data-feature-caption]").value.trim();
-  const status=editor.querySelector(".featureStatus");
-  if(caption.length>60){status.textContent="Keep captions to 60 characters.";return;}
-  button.disabled=true;status.textContent="Saving…";
-  try {
-    const response=await fetch("/api/actions",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"entry.highlight",id,highlighted,caption})});
-    const result=await response.json();
-    if(!response.ok||result.error)throw new Error(result.error||"Could not save this highlight.");
-    entry.customFields={...(entry.customFields||{})};
-    if(highlighted)entry.customFields.calendar_highlight=true;else delete entry.customFields.calendar_highlight;
-    if(caption)entry.customFields.calendar_caption=caption;else delete entry.customFields.calendar_caption;
-    index=buildIndex(state,today);
-    const visibleTop=addDays(firstWeek,7*offset()), month=displayedMonth;
-    render(visibleTop,focusDate,month);
-    openDay(entry.date);
-    const saved=[...dialog.querySelectorAll("[data-feature-for]")].find(el=>el.dataset.featureFor===id);
-    if(saved)saved.querySelector(".featureStatus").textContent="Saved";
-  } catch(error) {
-    status.textContent=error instanceof Error?error.message:"Could not save this highlight.";
-    button.disabled=false;
-  }
+  return `<details class="entryDetail" data-entry-id="${esc(e.id)}" open><summary>${title}</summary>${details}${extra}</details>`;
 }
 function isDayKey(value) {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value||""))return false;
@@ -552,7 +515,6 @@ document.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
   const {date,day,event,month,step,agendaDate}=button.dataset;
-  if(button.dataset.saveFeature){saveFeature(button.dataset.saveFeature,button);return;}
   if(agendaDate){openDay(agendaDate);return;}
   if(button.id==="review-prev"){moveReviewWeek(-1);return;}
   if(button.id==="review-next"){moveReviewWeek(1);return;}
@@ -611,26 +573,21 @@ async function refresh() {
   if($("reload").disabled)return;
   $("reload").disabled=true;
   try {
-    const response=await fetch("/api/state",{credentials:"same-origin",cache:"no-store"});
-    if(response.status===401){
-      location.assign("/signin-with-chatgpt?return_to=%2Fcalendar.html");
-      return;
-    }
-    if(!response.ok)throw Error("Unable to read tracker");
+    const response=await fetch("./data/state.json",{cache:"no-store"});
+    if(!response.ok)throw Error("Unable to read tracker data");
     const data=await response.json();
+    const prefs={timezone:"America/New_York",weekStartsOn:"monday",...(data.preferences||{})};
     const linkedDate=hasLoadedState?null:readDayPermalink();
     hasLoadedState=true;
-    const now=localDate(data.preferences.timezone);
+    const now=localDate(prefs.timezone);
     const top=firstWeek && today===now ? addDays(firstWeek,7*offset()) : null;
     index=buildIndex(data,now);
     state=data;
-    sunday=data.preferences.weekStartsOn==="sunday";
+    sunday=prefs.weekStartsOn==="sunday";
     today=now;
     if(!reviewWeek)reviewWeek=weekOf(today,sunday);
     $("message").hidden=true;
     document.querySelector("main").hidden=false;
-    const name=data.displayName?.split("@")[0];
-    if(name)$("profile").textContent=name.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase();
     $("weekdays").innerHTML=Array.from({length:7},(_,i)=>`<span>${format(addDays(weekOf(today,sunday),i),{weekday:"short"})}</span>`).join("");
     if(linkedDate){
       reviewWeek=weekOf(linkedDate,sunday);

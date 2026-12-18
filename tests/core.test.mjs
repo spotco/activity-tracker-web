@@ -57,15 +57,11 @@ test("backup validation accepts v1 and rejects unsupported or malformed files", 
   assert.throws(() => validateBackup({ schemaVersion: 1, entries: {} }), /entries must be an array/);
 });
 
-test("starter history has unknown durations and preserves all five main games", () => {
-  const seedPath = fileURLToPath(new URL("../data/life_games_seed.json", import.meta.url));
-  const seed = JSON.parse(readFileSync(seedPath, "utf8"));
-  assert.equal(seed.entries.length, 6);
-  assert.ok(seed.entries.every((entry) => entry.minutes === null));
-  assert.equal(seed.games.filter((game) => game.tier === "main").length, 5);
-  const festival = seed.deadlines.find((deadline) => deadline.id === "soc_festival_2026");
-  assert.equal(festival.dateQuality, "confirmed");
-  assert.equal(festival.date, "2026-10-27");
-  assert.ok(festival.sourceUrl.startsWith("https://"));
-  assert.equal(seed.deadlines.find((deadline) => deadline.id === "genshin_patch").dateQuality, "estimated");
+test("canonical metadata keeps schemaVersion 1, games, and confirmed/estimated deadlines", () => {
+  const metaPath = fileURLToPath(new URL("../data/meta.json", import.meta.url));
+  const meta = JSON.parse(readFileSync(metaPath, "utf8"));
+  assert.equal(meta.schemaVersion, 1);
+  assert.ok(meta.games.length >= 5);
+  assert.ok(meta.deadlines.some((d) => d.dateQuality === "confirmed" && d.sourceUrl?.startsWith("https://")));
+  assert.ok(meta.deadlines.some((d) => d.dateQuality === "estimated"));
 });

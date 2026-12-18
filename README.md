@@ -20,7 +20,7 @@ npm run build
 # Run all validation and unit tests
 npm test
 
-# Preview locally at http://127.0.0.1:4173/ (and /life-games-time-rotation/)
+# Preview locally at http://127.0.0.1:4173/ (and /activity-tracker-web/)
 npm run serve
 
 # Merge a schemaVersion 1 backup JSON idempotently

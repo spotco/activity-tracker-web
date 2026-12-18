@@ -19,8 +19,8 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
-  // Support testing under either / or /life-games-time-rotation/ to mirror GitHub Pages subpath.
-  const stripped = urlPath.replace(/^\/life-games-time-rotation(?=\/|$)/, "") || "/";
+  // Support testing under either / or /activity-tracker-web/ to mirror GitHub Pages subpath.
+  const stripped = urlPath.replace(/^\/activity-tracker-web(?=\/|$)/, "") || "/";
   const rel = stripped.endsWith("/") ? `${stripped}index.html` : stripped;
   const fullPath = path.resolve(root, `.${rel}`);
   if (!fullPath.startsWith(root) || !existsSync(fullPath) || !statSync(fullPath).isFile()) {
@@ -37,5 +37,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`Serving public/ at http://${host}:${port}/ and http://${host}:${port}/life-games-time-rotation/`);
+  console.log(`Serving public/ at http://${host}:${port}/ and http://${host}:${port}/activity-tracker-web/`);
 });

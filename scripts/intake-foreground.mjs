@@ -14,6 +14,7 @@ const KNOWN_GAMES = {
   "starrail.exe": "Honkai: Star Rail",
   "crimsondesert.exe": "Crimson Desert",
   "ffxiv_dx11.exe": "Final Fantasy XIV",
+  "xdt.exe": "Heartopia",
 };
 
 const KNOWN_DEV_TOOLS = new Set([

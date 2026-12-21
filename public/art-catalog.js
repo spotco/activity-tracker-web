@@ -29,7 +29,7 @@ export const catalog = {
   "grok": {"scenes":["01","02","03"],"thumbs":["93712b91ade7","3dcb92ae0dff","507e5179290a"],"alternate":true},
   "heart": {"scenes":["01","02","03","04","05","06","07","08","09","10","11","12","13","14"],"thumbs":["d7454918d6e5","47bc4da4280f","66554c13b2eb","8b19f2eaa540","79b34c9a1914","19183fec5d53","12be791e785d","48aaed75c4d9","543d0b73009a","200b908a3ded","e17b2c5fb70b","5a089064e759","a54f9b6f7097","dbca0dbdafbc"],"alternate":true},
   "hki": {"scenes":["01","02","03","04","05","06","07","08","09","10"],"thumbs":["8256cc5fa987","e13ff09f7abd","b40aa057fe15","3f0e6db1908f","f82f2c584d9a","48d22ed4b5d2","ad3218f28008","9bc38ca2a07c","7ef6b3c796fa","f9604a1c2be8"],"alternate":true},
-  "hsr": {"scenes":["01","02","03","04","05","06","07","08","09","10"],"thumbs":["9161c775ec01","4e9fbd7ab245","d19684a423f4","0bbfbdc1b1c7","60b3df6b95a2","747439a9dad3","1d8247d89601","e05a9de9f49c","8b8c98656b80","8b7d39d32540"],"alternate":true},
+  "hsr": {"scenes":["01","02","03","04","05","06","07","08","09","10","11"],"thumbs":["9161c775ec01","4e9fbd7ab245","d19684a423f4","0bbfbdc1b1c7","60b3df6b95a2","747439a9dad3","1d8247d89601","e05a9de9f49c","8b8c98656b80","8b7d39d32540","a0bba71bfef3"],"alternate":true},
   "inf": {"scenes":["01","02","03","04","05"],"thumbs":["b010f718bd64","a22e87879c85","4f3a2ebe3916","162548992747","d5bfddde9096"],"alternate":true},
   "notepad": {"scenes":["01","02"],"thumbs":["899b3ed59b6b","54f06ee81dbc"],"alternate":false},
   "opencode": {"scenes":["01","02","03"],"thumbs":["96ff1f7b91df","1a1f5fb85e7a","d3851b065a3a"],"alternate":true},

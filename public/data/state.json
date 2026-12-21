@@ -198,6 +198,18 @@
     },
     {
       "recordType": "session",
+      "recordId": "journal-20261221-hsr-47-story-boss",
+      "key": "calendar_highlight",
+      "value": true
+    },
+    {
+      "recordType": "session",
+      "recordId": "journal-20261221-hsr-47-story-boss",
+      "key": "calendar_caption",
+      "value": "Star Rail 4.7: beat space-baby boss"
+    },
+    {
+      "recordType": "session",
       "recordId": "foreground-20261215-soc-guard-trial-15-attempt",
       "key": "start_time",
       "value": "2026-12-15T01:00:00-05:00"
@@ -348,11 +360,11 @@
       "id": "hsr",
       "name": "Honkai: Star Rail",
       "tier": "secondary",
-      "progress": "Current patch story unfinished",
-      "next": "Prioritize completing the current patch story before the next version; schedule a focused story session ahead of the update, with time for follow-up.",
+      "progress": "Dec 21: played Version 4.7 Planarcadia story almost to the end and beat the space-baby boss (Divine Skull of Indulgence / Embryo of Philosophy Madness). Remaining ending after the boss is unconfirmed.",
+      "next": "Finish the remaining 4.7 Trailblaze Mission ending if still outstanding; limited 4.7 event claims remain separate from the permanently available story.",
       "customFields": {},
       "sortOrder": 7,
-      "updatedAt": "2026-10-25T23:03:53.568Z"
+      "updatedAt": "2026-12-21T15:03:24.553Z"
     },
     {
       "id": "heart",
@@ -968,12 +980,12 @@
       "dateQuality": "confirmed",
       "priority": "soft",
       "done": false,
-      "notes": "User confirms the Version 4.7 Trailblaze Mission remains unfinished as of Dec 14. 'Planarcadia — Now, Lay Laughter to All Stars' is permanently available after 4.7; the story itself does NOT expire with the patch. Keep Dec 22 at 5:00 PM EST only as a soft personal catch-up target before Version 4.8, not a real deadline. Official notice says completing the mission grants the S5 four-star Light Cone 'See You at the World's End!'; no separate expiry for that story reward is stated. Complete 'Astropolis — Dance With the Beast Before Moonrise' first if still outstanding.",
+      "notes": "User played the Version 4.7 Trailblaze Mission almost to the end on Dec 21 and beat the story boss (Divine Skull of Indulgence; final phase Embryo of Philosophy Madness / Waily, the space-baby). Remaining ending after the boss is unconfirmed, so this stays open. 'Planarcadia — Now, Lay Laughter to All Stars' is permanently available after 4.7; the story itself does NOT expire with the patch. Keep Dec 22 at 5:00 PM EST only as a soft personal catch-up target before Version 4.8, not a real deadline. Official notice says completing the mission grants the S5 four-star Light Cone 'See You at the World's End!'; no separate expiry for that story reward is stated.",
       "sourceUrl": "https://www.hoyolab.com/article/47394097",
       "checkedOn": "2026-12-14",
       "customFields": {},
       "createdAt": "2026-10-24T20:34:07.579Z",
-      "updatedAt": "2026-12-14T17:37:18.804Z"
+      "updatedAt": "2026-12-21T15:03:24.553Z"
     },
     {
       "id": "hsr_47_fluffy_movie_2026",
@@ -1217,6 +1229,25 @@
     }
   ],
   "entries": [
+    {
+      "id": "journal-20261221-hsr-47-story-boss",
+      "date": "2026-12-21",
+      "minutes": null,
+      "domain": "gaming",
+      "category": "gaming",
+      "categoryId": "gaming",
+      "subject": "Honkai: Star Rail — 4.7 story, beat the space-baby boss",
+      "intention": "planned",
+      "plannedSessionId": null,
+      "displacedActivity": "",
+      "note": "User reports playing the Version 4.7 Trailblaze Mission almost to the end and beating the story boss. The 4.7 boss is Divine Skull of Indulgence; its final phase is \"Embryo of Philosophy\" Madness / Waily, a masked space-baby born from Elation and Voracity. Remaining story after the boss is unconfirmed, so the mission is not marked complete. Duration was not reported and is not invented. Calendar art for this day uses the wiki portrait of that boss.",
+      "customFields": {
+        "calendar_highlight": true,
+        "calendar_caption": "Star Rail 4.7: beat space-baby boss"
+      },
+      "createdAt": "2026-12-21T15:03:24.553Z",
+      "updatedAt": "2026-12-21T15:03:24.553Z"
+    },
     {
       "id": "foreground-20261220T1238-2026-12-21-brave",
       "date": "2026-12-21",

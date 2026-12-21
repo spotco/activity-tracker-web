@@ -1,5 +1,24 @@
 [
   {
+    "id": "journal-20261221-hsr-47-story-boss",
+    "date": "2026-12-21",
+    "minutes": null,
+    "domain": "gaming",
+    "category": "gaming",
+    "categoryId": "gaming",
+    "subject": "Honkai: Star Rail — 4.7 story, beat the space-baby boss",
+    "intention": "planned",
+    "plannedSessionId": null,
+    "displacedActivity": "",
+    "note": "User reports playing the Version 4.7 Trailblaze Mission almost to the end and beating the story boss. The 4.7 boss is Divine Skull of Indulgence; its final phase is \"Embryo of Philosophy\" Madness / Waily, a masked space-baby born from Elation and Voracity. Remaining story after the boss is unconfirmed, so the mission is not marked complete. Duration was not reported and is not invented. Calendar art for this day uses the wiki portrait of that boss.",
+    "customFields": {
+      "calendar_highlight": true,
+      "calendar_caption": "Star Rail 4.7: beat space-baby boss"
+    },
+    "createdAt": "2026-12-21T15:03:24.553Z",
+    "updatedAt": "2026-12-21T15:03:24.553Z"
+  },
+  {
     "id": "journal-20261220-t1238-window",
     "date": "2026-12-20",
     "minutes": null,

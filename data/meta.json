@@ -276,11 +276,11 @@
       "id": "hsr",
       "name": "Honkai: Star Rail",
       "tier": "secondary",
-      "progress": "Current patch story unfinished",
-      "next": "Prioritize completing the current patch story before the next version; schedule a focused story session ahead of the update, with time for follow-up.",
+      "progress": "Dec 21: played Version 4.7 Planarcadia story almost to the end and beat the space-baby boss (Divine Skull of Indulgence / Embryo of Philosophy Madness). Remaining ending after the boss is unconfirmed.",
+      "next": "Finish the remaining 4.7 Trailblaze Mission ending if still outstanding; limited 4.7 event claims remain separate from the permanently available story.",
       "customFields": {},
       "sortOrder": 7,
-      "updatedAt": "2026-10-25T23:03:53.568Z"
+      "updatedAt": "2026-12-21T15:03:24.553Z"
     },
     {
       "id": "heart",
@@ -896,12 +896,12 @@
       "dateQuality": "confirmed",
       "priority": "soft",
       "done": false,
-      "notes": "User confirms the Version 4.7 Trailblaze Mission remains unfinished as of Dec 14. 'Planarcadia — Now, Lay Laughter to All Stars' is permanently available after 4.7; the story itself does NOT expire with the patch. Keep Dec 22 at 5:00 PM EST only as a soft personal catch-up target before Version 4.8, not a real deadline. Official notice says completing the mission grants the S5 four-star Light Cone 'See You at the World's End!'; no separate expiry for that story reward is stated. Complete 'Astropolis — Dance With the Beast Before Moonrise' first if still outstanding.",
+      "notes": "User played the Version 4.7 Trailblaze Mission almost to the end on Dec 21 and beat the story boss (Divine Skull of Indulgence; final phase Embryo of Philosophy Madness / Waily, the space-baby). Remaining ending after the boss is unconfirmed, so this stays open. 'Planarcadia — Now, Lay Laughter to All Stars' is permanently available after 4.7; the story itself does NOT expire with the patch. Keep Dec 22 at 5:00 PM EST only as a soft personal catch-up target before Version 4.8, not a real deadline. Official notice says completing the mission grants the S5 four-star Light Cone 'See You at the World's End!'; no separate expiry for that story reward is stated.",
       "sourceUrl": "https://www.hoyolab.com/article/47394097",
       "checkedOn": "2026-12-14",
       "customFields": {},
       "createdAt": "2026-10-24T20:34:07.579Z",
-      "updatedAt": "2026-12-14T17:37:18.804Z"
+      "updatedAt": "2026-12-21T15:03:24.553Z"
     },
     {
       "id": "hsr_47_fluffy_movie_2026",

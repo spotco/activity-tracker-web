@@ -49,5 +49,10 @@ export const screenshots = [
     "key": "soc",
     "scene": "19",
     "date": "2026-12-20"
+  },
+  {
+    "key": "hsr",
+    "scene": "11",
+    "date": "2026-12-21"
   }
 ];

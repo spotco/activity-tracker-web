@@ -964,6 +964,21 @@
       "updatedAt": "2026-12-14T19:10:37.740Z"
     },
     {
+      "id": "soc_fate_reversed_road_to_the_end_2026",
+      "game": "Sword of Convallaria",
+      "title": "Fate Reversed — Road to the End (hard mode): get 9 stars",
+      "date": "2026-12-31",
+      "dateQuality": "confirmed",
+      "priority": "hard",
+      "done": false,
+      "notes": "User goal added Dec 21, 2026: get 9 stars in 'Road to the End' (hard mode) in the Chapter 17 'Fate Reversed' event. Uploaded in-game screenshot displays event period 12/04 11:00 ~ 12/31 22:59 (timezone not shown on screenshot) with 'Road to the End' button. Current star count and completion status unconfirmed. Tracked alongside the broader Ch17 Fate Reversed window entry (soc_fools_journey_ch17_fate_reversed_window_2026).",
+      "sourceUrl": "",
+      "checkedOn": "2026-12-21",
+      "customFields": {},
+      "createdAt": "2026-12-21T21:30:42.000Z",
+      "updatedAt": "2026-12-21T21:30:42.000Z"
+    },
+    {
       "id": "soc_fools_journey_ch17_fate_reversed_window_2026",
       "game": "Sword of Convallaria",
       "title": "Fool's Journey Chapter 17 — Fate Reversed (chapter/event window)",

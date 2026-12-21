@@ -79,6 +79,69 @@ export function scene(key, seed, thumb=false) {
   const file=thumb ? "thumbs/"+set.thumbs[i] : set.scenes[i];
   return "./art/"+key+"/"+file+".webp";
 }
+export function sceneByName(key, name, thumb=false) {
+  const set=catalog[key], sceneName=String(name).padStart(2,"0");
+  const i=set.scenes.indexOf(sceneName);
+  if(i<0) return scene(key,0,thumb);
+  const file=thumb ? "thumbs/"+set.thumbs[i] : set.scenes[i];
+  return "./art/"+key+"/"+file+".webp";
+}
+export function mostPlayedGame(day) {
+  const minutes=new Map();
+  for(const entry of day.timed||[]) {
+    if((entry.categoryId||entry.domain||entry.category)!=="gaming") continue;
+    const key=identify(entry.subject).find(item=>games[item]);
+    if(!key) continue;
+    minutes.set(key,(minutes.get(key)||0)+(entry.minutes||0));
+  }
+  return [...minutes.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]?.[0];
+}
+function shotId(shot) {
+  return shot.key+"/"+String(shot.scene).padStart(2,"0");
+}
+// Same-day captures stay on that date. Leftover shots fill later days for the same game.
+export function assignDayScreenshots(dates, getDay, shots) {
+  const screenshots=(shots||[]).map(shot=>({
+    key:shot.key, scene:String(shot.scene).padStart(2,"0"), date:shot.date||null,
+  }));
+  const used=new Set();
+  const byDay=new Map();
+  const ordered=[...dates].sort();
+  for(const date of ordered) {
+    const map=new Map();
+    for(const key of dayArt(getDay(date)).keys) {
+      const same=screenshots.filter(shot=>shot.key===key && shot.date===date);
+      if(!same.length) continue;
+      map.set(key, same[same.length-1].scene);
+      for(const shot of same) used.add(shotId(shot));
+    }
+    byDay.set(date, map);
+  }
+  const unused=screenshots.filter(shot=>!used.has(shotId(shot)))
+    .sort((a,b)=>(a.date||"").localeCompare(b.date||"")||a.scene.localeCompare(b.scene));
+  for(const date of ordered) {
+    const day=getDay(date), map=byDay.get(date);
+    const played=mostPlayedGame(day);
+    const gameKeys=dayArt(day).keys.filter(key=>games[key]);
+    const order=played ? [played, ...gameKeys.filter(key=>key!==played)] : gameKeys;
+    for(const key of order) {
+      if(map.has(key)) continue;
+      const index=unused.findIndex(shot=>shot.key===key && (!shot.date || shot.date<=date));
+      if(index<0) continue;
+      const [pick]=unused.splice(index,1);
+      map.set(key, pick.scene);
+    }
+  }
+  return byDay;
+}
+export function dayCoverChoice(day, date, assigned) {
+  const shots=assigned || new Map();
+  const played=mostPlayedGame(day);
+  if(played && shots.has(played)) return {cover:played, scene:shots.get(played)};
+  const cover=dayArt(day).cover;
+  if(cover && shots.has(cover)) return {cover, scene:shots.get(cover)};
+  return {cover, scene:null};
+}
 export function portrait(key,alt=false) {
   if (key==="soc") return "./art/soc/icon.webp";
   return "./art/"+key+"/icon"+(alt&&catalog[key].alternate?"2":"")+".webp";

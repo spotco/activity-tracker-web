@@ -8,7 +8,7 @@
 
 ### Add an owner-provided game screenshot in one command
 
-Run `npm run art:add -- <game-key> <screenshot-file>`, for example `npm run art:add -- soc ~/Downloads/guard-trials.webp`. Use a collection key from `data/art/` (`soc` is Sword of Convallaria). The command converts the image to a WebP scene, gives it the next numbered filename, adds its local asset URL to that game's source manifest, regenerates the thumbnail and catalog, and rolls back the new scene if generation fails. The screenshot joins the existing banner shuffle, gallery and daily game-art rotation automatically. It does not change a particular day's cover; add a dated override only when explicitly requested.
+Run `npm run art:add -- <game-key> <screenshot-file> [YYYY-MM-DD]`, for example `npm run art:add -- soc ~/Downloads/guard-trials.webp 2026-12-14`. Use a collection key from `data/art/` (`soc` is Sword of Convallaria). The command converts the image to a WebP scene, gives it the next numbered filename, adds its local asset URL to that game's source manifest, regenerates the thumbnail and catalog, and rolls back the new scene if generation fails. The screenshot joins the existing banner shuffle, gallery and daily game-art rotation automatically. When a calendar date is supplied, the capture is recorded in `data/calendar-screenshots.json` and the matching day uses it.
 
 Steam userdata screenshots are imported with `python E:\dev\SpotcoMemory\tools\steam_screenshots_calendar.py` (see SpotcoMemory `Workflow/steam-screenshots-calendar.md`). That importer maps app IDs onto these collection keys and then calls `art:add`. Already-imported hashes live in `data/steam-screenshot-ledger.json`.
 
@@ -21,6 +21,7 @@ The generated catalog uses sorted filenames and content hashes for thumbnail nam
 - Each page load advances a local numeric counter. No account data, dates, notes or tracker identifiers are stored with it. If browser storage is blocked the page uses a random seed. Refreshing tracker data and scrolling keep scenes stable.
 - The month banner cycles through the frequent games. Click its name for a per-title gallery, or the shuffle icon to advance. Manual selection lasts until you change the banner or reopen the calendar.
 - A day uses a recognized featured journal subject first, then an open deadline, a timed gaming subject, another named game, or a recognized app. An illustration never changes the order of the time log, assigns minutes, or marks a deadline complete. Hover and day detail share the date's image. The icons inside a mixed day switch the illustration without changing records.
+- Owner screenshots dated for a calendar day take over that day's art. The unfocused cell and the opened day use a screenshot from the most-played game when that game has a capture for the date, or a leftover capture that has not yet been used on a calendar day. Switching the focused day strip to another game shows that game's screenshot when one is available.
 - Empty dates stay empty. Non-game activities keep their existing category and status marks. Only explicitly labeled foreground summaries can use observed app names in the note. Other notes, captions and displaced plans never supply art. The code never inserts record text into a file path.
 
 ## Inventory and provenance

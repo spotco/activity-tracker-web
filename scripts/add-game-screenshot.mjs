@@ -5,9 +5,18 @@ import path from "node:path";
 import { convertScene } from "./convert-image.mjs";
 
 const root = process.cwd();
-const [key, inputPath, ...extra] = process.argv.slice(2);
-if (!key || !inputPath || extra.length || !/^[a-z0-9-]+$/.test(key)) {
-  console.error("Usage: npm run art:add -- <game-key> <screenshot-file>");
+const args = process.argv.slice(2);
+let date = null;
+const dateFlag = args.indexOf("--date");
+if (dateFlag >= 0) {
+  date = args[dateFlag + 1];
+  args.splice(dateFlag, 2);
+}
+const [key, inputPath, maybeDate, ...extra] = args;
+if (!date && maybeDate && /^\d{4}-\d{2}-\d{2}$/.test(maybeDate)) date = maybeDate;
+else if (maybeDate) extra.unshift(maybeDate);
+if (!key || !inputPath || extra.length || !/^[a-z0-9-]+$/.test(key) || (date && !/^\d{4}-\d{2}-\d{2}$/.test(date))) {
+  console.error("Usage: npm run art:add -- <game-key> <screenshot-file> [YYYY-MM-DD]");
   process.exit(64);
 }
 
@@ -38,12 +47,24 @@ if (existsSync(target)) {
 
 const publicUrl = `https://spotco.github.io/activity-tracker-web/art/${key}/${filename}`;
 const catalogPath = path.join(root, "public/art-catalog.js");
+const screenshotsPath = path.join(root, "data/calendar-screenshots.json");
+const publishedScreenshotsPath = path.join(root, "public/calendar-screenshots.js");
 const oldCatalog = readFileSync(catalogPath);
+const oldScreenshots = existsSync(screenshotsPath) ? readFileSync(screenshotsPath) : null;
+const oldPublishedScreenshots = existsSync(publishedScreenshotsPath) ? readFileSync(publishedScreenshotsPath) : null;
 try {
   convertScene(source, target);
   manifest[filename] = publicUrl;
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
   execFileSync(process.execPath, [path.join(root, "scripts/calendar-art.mjs")], { cwd: root, stdio: "inherit" });
+  if (date) {
+    const registry = oldScreenshots ? JSON.parse(oldScreenshots.toString("utf8")) : { schema_version: 1, screenshots: [] };
+    const scene = filename.slice(0, -5);
+    registry.screenshots = (registry.screenshots || []).filter(item => !(item.key === key && String(item.scene).padStart(2, "0") === scene));
+    registry.screenshots.push({ key, scene, date });
+    writeFileSync(screenshotsPath, JSON.stringify(registry, null, 2) + "\n");
+  }
+  execFileSync(process.execPath, [path.join(root, "scripts/calendar-screenshots.mjs")], { cwd: root, stdio: "inherit" });
   const bytes = readFileSync(target);
   const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
   const thumb = path.join(artDirectory, "thumbs", `${hash}.webp`);
@@ -52,6 +73,8 @@ try {
 } catch (error) {
   writeFileSync(manifestPath, oldManifest);
   writeFileSync(catalogPath, oldCatalog);
+  if (oldScreenshots) writeFileSync(screenshotsPath, oldScreenshots);
+  if (oldPublishedScreenshots) writeFileSync(publishedScreenshotsPath, oldPublishedScreenshots);
   rmSync(target, { force: true });
   throw error;
 }

@@ -1,7 +1,8 @@
 import { addDays, localDate } from "./core.js";
 import { buildIndex, groups, groupFor, intentions, weekBuckets, summarizeWeek, weekOf, nextMonth, format, duration } from "./calendar-model.js";
 import { catalog } from "./art-catalog.js";
-import { titles, games, apps, dayArt, recordArt, identify, nextVisit, scene, portrait, launchOrder, calendarCoverOverrides } from "./calendar-art.js";
+import { titles, games, apps, dayArt, recordArt, identify, nextVisit, scene, sceneByName, portrait, launchOrder, calendarCoverOverrides, assignDayScreenshots, dayCoverChoice } from "./calendar-art.js";
+import { screenshots } from "./calendar-screenshots.js";
 
 const $ = id => document.getElementById(id);
 const paths = {
@@ -37,8 +38,22 @@ function avatar(key, alternate=false, extraClass="") {
   return key ? `<img class="portrait${extraClass}" width="20" height="20" alt="" title="${esc(titleOf(key))}" loading="lazy" src="${portrait(key,alternate)}">` : "";
 }
 const mark = (record,fallback="") => avatar(recordArt(record)[0]) || fallback;
-const sceneImg = (key, seed, thumb=true) =>
-  `<img class="scene" alt="" loading="lazy" decoding="async" src="${scene(key,seed,thumb)}">`;
+const sceneImg = (key, seed, thumb=true, name=null) =>
+  `<img class="scene" alt="" loading="lazy" decoding="async" src="${name?sceneByName(key,name,thumb):scene(key,seed,thumb)}">`;
+let screenshotDays = new Map();
+function assignedScenes(date) {
+  return screenshotDays.get(date) || new Map();
+}
+function coverChoice(date, day) {
+  return dayCoverChoice(day, date, assignedScenes(date));
+}
+function sceneForKey(key, date, seed) {
+  const assigned=assignedScenes(date).get(key);
+  if(assigned) return {seed, name:assigned};
+  const override=calendarCoverOverrides[date];
+  if(override?.key===key) return {seed:override.scene, name:null};
+  return {seed, name:null};
+}
 
 // Banner selection is cosmetic and never writes to the tracker.
 let turn=visit, bannerKey, bannerIndex;
@@ -78,13 +93,13 @@ $("gallery").onclick=()=>{
 cycleBanner();
 
 function coverPicture(key,date) {
-  const override=calendarCoverOverrides[date];
-  const seed=override?.key===key ? override.scene : dateSeed(date);
-  return sceneImg(key,seed,false)+
+  const picked=sceneForKey(key,date,dateSeed(date));
+  return sceneImg(key,picked.seed,false,picked.name)+
     `<span class="coverTitle">${avatar(key)}${esc(titleOf(key))}</span>`;
 }
 function dayCover(date,day,detail=false) {
-  const {cover,keys}=dayArt(day);
+  const {keys}=dayArt(day);
+  const {cover}=coverChoice(date,day);
   if(!cover)return "";
   return `<div class="dayCover">${coverPicture(cover,date)}</div>`+
     (detail&&keys.length>1 ? `<div class="dayStrip" role="group" aria-label="Artwork for this day">${keys.map(key=>
@@ -240,7 +255,8 @@ function dayCell(date) {
   const highlighted=orderJournal(journal), curated=journal.some(e=>e.customFields?.calendar_highlight===true);
   const highlights=highlighted.slice(0,2), hidden=journal.length-highlights.length;
   const primary=highlights[0] || (!journal.length?timed[0]:null), secondary=highlights[1];
-  const {cover,keys}=dayArt(day);
+  const {keys}=dayArt(day);
+  const {cover,scene:coverScene}=coverChoice(date,day);
   const labeled=[primary,due?null:secondary].filter(Boolean).map(e=>recordArt(e)[0]);
   const others=[cover,...keys.filter(key=>games[key]&&key!==cover)]
     .filter(key=>key&&!labeled.includes(key)).slice(0,3);
@@ -253,7 +269,7 @@ function dayCell(date) {
     done.length?done.length+" completed":"", ...highlights.map(e=>entryLabel(e,curated)), primary?.subject, ...deadlineGames,
   ].filter(Boolean).join(", ");
   return `<button class="day${isToday?" current":""}${date>today?" future":""}" data-date="${date}" tabindex="${date===focusDate?0:-1}" aria-label="${esc(activities)}" ${isToday?'aria-current="date"':""}>
-    ${cover?sceneImg(cover,dateSeed(date)):""}
+    ${cover?sceneImg(cover,dateSeed(date),true,coverScene):""}
     <span class="dateLine"><span class="dateNumber${month?" first":""}">${month}${number}</span>
       ${done.length?icon("check"):""}${minutes?`<strong><span class="longTime">${duration(minutes)}</span><span class="shortTime">${compact}</span></strong>`:""}</span>
     ${bar(day,Math.max(480,minutes))}
@@ -582,6 +598,11 @@ async function refresh() {
     const now=localDate(prefs.timezone);
     const top=firstWeek && today===now ? addDays(firstWeek,7*offset()) : null;
     index=buildIndex(data,now);
+    screenshotDays=assignDayScreenshots(
+      [...new Set([...data.entries.map(entry=>entry.date),...data.deadlines.map(item=>item.date)])],
+      date=>index.get(date),
+      screenshots,
+    );
     state=data;
     sunday=prefs.weekStartsOn==="sunday";
     today=now;

@@ -1,8 +1,8 @@
 // npm run art after adding a scene and its source. See CALENDAR_ART.md.
 import { readdirSync, readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
+import { convertThumb } from "./convert-image.mjs";
 const check = process.argv.includes("--check");
 const catalog = {};
 const keys = readdirSync("data/art").filter(x => x.endsWith(".json")).sort();
@@ -28,7 +28,7 @@ for (const file of keys) {
     thumbs.push(hash);
     if (!existsSync(thumb) && !check) {
       mkdirSync(dir + "/thumbs", {recursive:true});
-      execFileSync("convert",[path,"-thumbnail","320x220>","-strip","-quality","76",thumb]);
+      convertThumb(path, thumb);
     }
     assert(existsSync(thumb), "Run npm run art for " + path);
   }

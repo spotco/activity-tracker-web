@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { convertScene } from "./convert-image.mjs";
 
 const root = process.cwd();
 const [key, inputPath, ...extra] = process.argv.slice(2);
@@ -39,7 +40,7 @@ const publicUrl = `https://spotco.github.io/activity-tracker-web/art/${key}/${fi
 const catalogPath = path.join(root, "public/art-catalog.js");
 const oldCatalog = readFileSync(catalogPath);
 try {
-  execFileSync("convert", [source, "-strip", "-resize", "1400x1400>", "-define", "webp:method=6", "-quality", "72", target]);
+  convertScene(source, target);
   manifest[filename] = publicUrl;
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
   execFileSync(process.execPath, [path.join(root, "scripts/calendar-art.mjs")], { cwd: root, stdio: "inherit" });

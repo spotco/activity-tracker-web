@@ -4,11 +4,13 @@
 
 1. Put a new landscape WebP in `public/art/<key>/`. For example, use `public/art/genshin/13.webp`. Use a lowercase filename with letters, digits or hyphens. Keep the subject near the center and away from the far left, where the month sits. Aim for about 960 × 540 and under 150 KB. Check the crop as a wide strip and as a square.
 2. For externally sourced images, add a property in `data/art/<key>.json` mapping the filename to its original stable URL, and keep any required credit with the asset. For your own game screenshots, use the one-command workflow below; it records the local deployed asset path. The browser only requests local images.
-3. Run `npm run art` and `npm test` at the repository root. Commit the image, source manifest, generated thumbnails and `public/art-catalog.js`. The generator uses ImageMagick's `convert` only for missing thumbnails. The shipping app and tests need no image conversion tools.
+3. Run `npm run art` and `npm test` at the repository root. Commit the image, source manifest, generated thumbnails and `public/art-catalog.js`. Scene conversion uses Pillow via `scripts/convert-webp.py`: crop near-black Steam letterbox bars, then resize to fit 1400×1400. Thumbnails still use ImageMagick when it is installed, otherwise Pillow. Conversion never calls Windows `System32\convert.exe`. The shipping app and tests need no image conversion tools.
 
 ### Add an owner-provided game screenshot in one command
 
 Run `npm run art:add -- <game-key> <screenshot-file>`, for example `npm run art:add -- soc ~/Downloads/guard-trials.webp`. Use a collection key from `data/art/` (`soc` is Sword of Convallaria). The command converts the image to a WebP scene, gives it the next numbered filename, adds its local asset URL to that game's source manifest, regenerates the thumbnail and catalog, and rolls back the new scene if generation fails. The screenshot joins the existing banner shuffle, gallery and daily game-art rotation automatically. It does not change a particular day's cover; add a dated override only when explicitly requested.
+
+Steam userdata screenshots are imported with `python E:\dev\SpotcoMemory\tools\steam_screenshots_calendar.py` (see SpotcoMemory `Workflow/steam-screenshots-calendar.md`). That importer maps app IDs onto these collection keys and then calls `art:add`. Already-imported hashes live in `data/steam-screenshot-ledger.json`.
 
 For a new title, make the two paths above, supply a square `icon.webp` around 128 px, an optional `icon2.webp` for the banner badge, and two or more distinct scenes. Add a `games` or `apps` entry in [calendar-art.js](public/calendar-art.js) with the same key, display name first and alternate spellings after it. Put only frequently played games with at least six good scenes in `launchOrder`. Check the new title in the gallery, a narrow day cell, and a day with several subjects.
 
@@ -23,7 +25,7 @@ The generated catalog uses sorted filenames and content hashes for thumbnail nam
 
 ## Inventory and provenance
 
-The December 14, 2026 update adds two owner-provided Sword of Convallaria Guard Trials screenshots. They appear in the normal rotating banner and title gallery; the wide capture is pinned as the December 14 day cover. Their source-manifest URLs point to the app’s local deployed assets, not to third-party sources. The December 12, 2026 review covered 205 entries, eight planned sessions, five daily definitions, 32 deadlines and all 16 registered games. The inventory below lists subjects, not time spent. No live records are bundled with the site.
+The December 14, 2026 update adds two owner-provided Sword of Convallaria Guard Trials screenshots. They appear in the normal rotating banner and title gallery; the wide capture is pinned as the December 14 day cover. Their source-manifest URLs point to the app’s local deployed assets, not to third-party sources. Later Steam captures join the matching game collections through the same `art:add` path and stay associated with calendar days by game identity. The December 12, 2026 review covered 205 entries, eight planned sessions, five daily definitions, 32 deadlines and all 16 registered games. The inventory below lists subjects, not time spent. No live records are bundled with the site.
 
 | Collection | Titles |
 | --- | --- |

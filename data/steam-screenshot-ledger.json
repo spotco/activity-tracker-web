@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "imported": [
+    {
+      "sha256": "4691e9a47730d8a0647748afb64faf8e4d402a30ca453aab13b9b4198ee11a7c",
+      "appid": "4126040",
+      "key": "aniimo",
+      "game_name": "Aniimo",
+      "filename": "20261219023500_1.jpg",
+      "captured_at": "2026-12-19T02:35:00",
+      "date": "2026-12-19",
+      "scene": "13.webp",
+      "bytes": 1045583
+    },
+    {
+      "sha256": "72c0d9d601892c6644377e14bec701b54b67e86f5eda4a940686f1ef2000dee4",
+      "appid": "4025700",
+      "key": "heart",
+      "game_name": "Heartopia",
+      "filename": "20261220190641_1.jpg",
+      "captured_at": "2026-12-20T19:06:41",
+      "date": "2026-12-20",
+      "scene": "13.webp",
+      "bytes": 263771
+    },
+    {
+      "sha256": "f9dada45bdcf018efde840f7b27f388d9dceb9d35122685f3abe194921947776",
+      "appid": "4025700",
+      "key": "heart",
+      "game_name": "Heartopia",
+      "filename": "20261220191028_1.jpg",
+      "captured_at": "2026-12-20T19:10:28",
+      "date": "2026-12-20",
+      "scene": "14.webp",
+      "bytes": 329402
+    },
+    {
+      "sha256": "245dad5e201a8cf23b45c3ec4e0c0624e55b93d86c72a338c28e72e9a94fe416",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261220192548_1.jpg",
+      "captured_at": "2026-12-20T19:25:48",
+      "date": "2026-12-20",
+      "scene": "16.webp",
+      "bytes": 894617
+    },
+    {
+      "sha256": "103b10d8f21cb68955fca471fb5b12f9d86f28516623899c0b3dc3da65864182",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261220192951_1.jpg",
+      "captured_at": "2026-12-20T19:29:51",
+      "date": "2026-12-20",
+      "scene": "17.webp",
+      "bytes": 886359
+    },
+    {
+      "sha256": "7621690a6f7ab576f7ed598d5ae2c972b5865b3f35404f987f35abcd17c36db0",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261220213528_1.jpg",
+      "captured_at": "2026-12-20T21:35:28",
+      "date": "2026-12-20",
+      "scene": "18.webp",
+      "bytes": 284870
+    },
+    {
+      "sha256": "e3b1f628f714ee17aeb17bb9ae51f2c7eca24607a1d0065da393b7f813043941",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261220215627_1.jpg",
+      "captured_at": "2026-12-20T21:56:27",
+      "date": "2026-12-20",
+      "scene": "19.webp",
+      "bytes": 930207
+    }
+  ],
+  "updated": "2026-12-21T00:36:04-05:00"
+}

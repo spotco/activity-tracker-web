@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "screenshots": [
+    {"key": "soc", "scene": "13", "date": "2026-12-14"},
+    {"key": "soc", "scene": "14", "date": "2026-12-14"},
+    {"key": "soc", "scene": "15", "date": "2026-12-14"},
+    {"key": "aniimo", "scene": "13", "date": "2026-12-19"},
+    {"key": "heart", "scene": "13", "date": "2026-12-20"},
+    {"key": "heart", "scene": "14", "date": "2026-12-20"},
+    {"key": "soc", "scene": "16", "date": "2026-12-20"},
+    {"key": "soc", "scene": "17", "date": "2026-12-20"},
+    {"key": "soc", "scene": "18", "date": "2026-12-20"},
+    {"key": "soc", "scene": "19", "date": "2026-12-20"}
+  ]
+}

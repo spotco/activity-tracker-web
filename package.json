@@ -11,7 +11,7 @@
     "build:check": "node scripts/build-state.mjs --check",
     "import": "node scripts/import-backup.mjs",
     "intake": "node scripts/intake-foreground.mjs",
-    "art": "node scripts/calendar-art.mjs",
+    "art": "node scripts/calendar-art.mjs && node scripts/calendar-screenshots.mjs",
     "art:add": "node scripts/add-game-screenshot.mjs",
     "serve": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs"

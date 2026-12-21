@@ -24,6 +24,8 @@ The Windows collector (`activity_tracker.pyw` + `activity_tracker_cli.py`) expor
 
 ### Standard Intake Procedure (Windows or Linux agent with `gh`)
 
+**Reconstruct dated screenshots on every ingest.** Before writing calendar data, reverse what was worked on each date from SpotcoMemory (`../SpotcoMemory` timeline, project records, and archives), Windows/Roblox screenshots, AGY brain captures, Xeets, taste media, and local project captures. Add the matching shots with `npm run art:add -- <key> <file> YYYY-MM-DD`. Do this on every data ingest, including SpotcoMemory `update everything`. Ask the user only when those sources have no usable capture or media link. After entries exist, import Steam screenshots, then add the reconstructed captures. Align each capture to its date. Day covers, hover previews, and calendar icons use those dated screenshots. If development is the majority of a day, show development art: a dated feature screenshot when one exists, otherwise the matching development pool. Use the pool only when a date has no reconstructable screenshot or media link. Roblox Studio development uses RoBeats art unless the record names another project.
+
 1. **Obtain the raw `schema_version: 2` export**:
    - **On Windows (live collector running):**
      ```powershell
@@ -60,5 +62,7 @@ The Windows collector (`activity_tracker.pyw` + `activity_tracker_cli.py`) expor
 - Never invent durations for untimed journal entries (`minutes: null`).
 - Never mark foreground-observed sessions as `planned` or `distraction` unless explicitly confirmed by the user; default is `unclassified`.
 - Classify Gemini, ChatGPT, GitHub, GitHub Pages, Colab, Flow, and Muse as `development`. Classify X and Discord as `social_media`. Do not leave those named hosts inside an Other browser bucket.
+- Reconstruct dated screenshots on every data ingest, including SpotcoMemory `update everything`, using memory, local captures, and media links. Ask the user only when no usable capture can be found. Align owner captures to their dates and show them on day covers and calendar icons. Use pool art only when a date has no reconstructable link.
+- Treat Roblox Studio development as RoBeats art unless the record names another project.
 - Never infer exact cutoff times for date-only deadlines or auto-close past open deadlines.
 - Keep `public/` 100% static with relative (`./`) paths and zero build-time npm dependencies.

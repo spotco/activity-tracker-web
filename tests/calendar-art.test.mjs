@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {readFileSync,existsSync} from "node:fs";
 import {catalog} from "../public/art-catalog.js";
-import {identify,dayArt,recordArt,portrait,scene,sceneByName,titles,launchOrder,mostPlayedGame,assignDayScreenshots,dayCoverChoice} from "../public/calendar-art.js";
+import {identify,dayArt,recordArt,portrait,scene,poolScene,sceneByName,titles,launchOrder,mostPlayedGame,mostDevelopedKey,assignDayScreenshots,dayCoverChoice,developmentMajority} from "../public/calendar-art.js";
 import {screenshots} from "../public/calendar-screenshots.js";
 import {buildIndex} from "../public/calendar-model.js";
 
@@ -35,6 +35,8 @@ test("Resolve project names, aliases and multi-title records without substring c
   assert.deepEqual(identify("Mouse and keyboard setup"),[]);
   assert.deepEqual(recordArt({subject:"Other desktop activity",note:"Notepad 1m, Photoshop 3m"}),["notepad","photoshop"]);
   assert.deepEqual(recordArt({subject:"Moving",note:"Displaced Genshin"}),[]);
+  assert.deepEqual(recordArt({subject:"Roblox Studio — development",categoryId:"development"}),["robeats","roblox"]);
+  assert.deepEqual(recordArt({subject:"Roblox Player",categoryId:"gaming"}),["roblox"]);
 });
 test("Prioritize featured entries, open deadlines and actual games without affecting totals",()=>{
   const date="2026-12-12";
@@ -42,14 +44,56 @@ test("Prioritize featured entries, open deadlines and actual games without affec
     {date,subject:"Aniimo",minutes:30,categoryId:"gaming"}];
   const deadlines=[{game:"Honkai: Star Rail",date}];
   const day=()=>buildIndex({entries,deadlines},date).get(date);
-  assert.equal(dayArt(day()).cover,"hsr");
+  assert.equal(developmentMajority(day()),true);
+  assert.equal(dayArt(day()).cover,"robeats");
   deadlines[0].done=true;
-  assert.equal(dayArt(day()).cover,"aniimo");
+  assert.equal(dayArt(day()).cover,"robeats");
   entries.push({date,subject:"OSPhoto",minutes:null,customFields:{calendar_highlight:true,calendar_caption:"Milestone"}});
   assert.equal(dayArt(day()).cover,"osphoto");
   assert.deepEqual(dayArt(day()).keys,["osphoto","robeats","roblox","aniimo","hsr"]);
   assert.equal(day().minutes,75);
+  const gamingDay=buildIndex({entries:[{date,subject:"Aniimo",minutes:40,categoryId:"gaming"},{date,subject:"RoBeats / Roblox Studio",minutes:20,categoryId:"development"}],deadlines:[{game:"Honkai: Star Rail",date}]},date).get(date);
+  assert.equal(developmentMajority(gamingDay),false);
+  assert.equal(dayArt(gamingDay).cover,"hsr");
   assert.deepEqual(dayArt(buildIndex({entries:[],deadlines:[]},date).get(date)).keys,[]);
+});
+test("Development-majority days prefer a dated feature screenshot, otherwise the development pool",()=>{
+  const shots=[{key:"robeats",scene:"16",date:"2026-12-12"}];
+  const entries=[
+    {date:"2026-12-12",subject:"Cursor / Terminal — mixed technical work",minutes:80,categoryId:"development"},
+    {date:"2026-12-12",subject:"RoBeats / Roblox Studio",minutes:40,categoryId:"development"},
+    {date:"2026-12-12",subject:"Sword of Convallaria",minutes:20,categoryId:"gaming"},
+    {date:"2026-12-18",subject:"Antigravity web",minutes:90,categoryId:"development"},
+    {date:"2026-12-18",subject:"Heartopia",minutes:10,categoryId:"gaming"},
+  ];
+  const data=buildIndex({entries,deadlines:[{game:"Aniimo",date:"2026-12-12"}]},"2026-12-18");
+  const assigned=assignDayScreenshots(["2026-12-12","2026-12-18"],date=>data.get(date),shots);
+  assert.equal(developmentMajority(data.get("2026-12-12")),true);
+  assert.deepEqual(dayCoverChoice(data.get("2026-12-12"),"2026-12-12",assigned.get("2026-12-12")),{cover:"robeats",scene:"16"});
+  assert.equal(developmentMajority(data.get("2026-12-18")),true);
+  assert.deepEqual(dayCoverChoice(data.get("2026-12-18"),"2026-12-18",assigned.get("2026-12-18")),{cover:"agy",scene:null});
+});
+test("Roblox Studio development days use RoBeats art and leftover feature screenshots",()=>{
+  const shots=[
+    {key:"robeats",scene:"15",date:"2026-12-12"},
+    {key:"robeats",scene:"16",date:"2026-12-12"},
+  ];
+  const entries=[
+    {date:"2026-12-12",subject:"RoBeats / Roblox Studio",minutes:40,categoryId:"development"},
+    {date:"2026-12-17",subject:"Cursor / Terminal — mixed technical work",minutes:82,categoryId:"development"},
+    {date:"2026-12-17",subject:"Roblox Studio — development",minutes:18,categoryId:"development"},
+    {date:"2026-12-18",subject:"Antigravity web",minutes:217,categoryId:"development"},
+    {date:"2026-12-18",subject:"Roblox Studio — development",minutes:115,categoryId:"development"},
+  ];
+  const data=buildIndex({entries,deadlines:[]},"2026-12-18");
+  const assigned=assignDayScreenshots(["2026-12-12","2026-12-17","2026-12-18"],date=>data.get(date),shots);
+  assert.equal(mostDevelopedKey(data.get("2026-12-17")),"robeats");
+  assert.equal(mostDevelopedKey(data.get("2026-12-18")),"robeats");
+  assert.deepEqual(dayCoverChoice(data.get("2026-12-12"),"2026-12-12",assigned.get("2026-12-12")),{cover:"robeats",scene:"16"});
+  assert.deepEqual(dayCoverChoice(data.get("2026-12-17"),"2026-12-17",assigned.get("2026-12-17")),{cover:"robeats",scene:null});
+  assert.deepEqual(dayCoverChoice(data.get("2026-12-18"),"2026-12-18",assigned.get("2026-12-18")),{cover:"robeats",scene:null});
+  assert.equal(poolScene("robeats",0,true).includes("/robeats/thumbs/"),true);
+  assert.notEqual(poolScene("robeats",0),sceneByName("robeats","16"));
 });
 test("Dated screenshots cover the most-played game and focused day games",()=>{
   const shots=[

@@ -1,5 +1,6 @@
 // Add artwork via CALENDAR_ART.md. Match labels, never infer a session from its notes.
 import { catalog } from "./art-catalog.js";
+import { screenshots } from "./calendar-screenshots.js";
 
 export const games = {
   soc:["Sword of Convallaria","Convallaria","SoC"],
@@ -59,7 +60,36 @@ export function recordArt(entry) {
     const observed=identify(entry.note?.replace(/\bFlow (?=\d)/g,"Google Flow ")).filter(key=>apps[key]);
     return observed.filter(key=>key!=="windows" || observed.length===1);
   }
+  // Standing default: Roblox Studio development is RoBeats unless the record names another project.
+  if(keys.includes("roblox") && !keys.includes("robeats") && (entry.categoryId||entry.domain||entry.category)==="development") {
+    return ["robeats", ...keys];
+  }
   return keys;
+}
+
+const categoryOf = entry => entry.categoryId || entry.domain || entry.category;
+const developmentArtKey = key => key==="robeats" || Boolean(apps[key]);
+
+export function developmentMajority(day) {
+  const total=day.minutes||0;
+  return total>0 && (day.times?.development||0)*2>total;
+}
+
+// Development covers prefer a named project or tool from that day's development records.
+export function developmentArtKeys(day) {
+  const minutes=new Map();
+  for(const entry of [...(day.timed||[]),...(day.journal||[])]) {
+    if(categoryOf(entry)!=="development") continue;
+    for(const key of recordArt(entry).filter(developmentArtKey)) {
+      minutes.set(key,(minutes.get(key)||0)+(entry.minutes||0));
+    }
+  }
+  return [...minutes.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([key])=>key);
+}
+
+export function mostDevelopedKey(day) {
+  const keys=developmentArtKeys(day);
+  return keys.find(key=>games[key]) || keys[0];
 }
 
 // The cover is illustrative. Leave untimed items untimed, including featured posts.
@@ -67,16 +97,33 @@ export function dayArt(day) {
   const featured=day.journal.filter(e=>e.customFields?.calendar_highlight===true);
   const keys = [...new Set([...featured,...day.deadlines,...day.timed,...day.journal,...day.done]
     .flatMap(e=>recordArt(e)))];
-  const priority = [...featured,...day.deadlines].flatMap(e=>identify(e.game || e.subject));
-  const played = day.timed.filter(e=>(e.categoryId||e.domain||e.category)==="gaming")
+  const featuredKeys = featured.flatMap(e=>identify(e.game || e.subject));
+  const deadlineKeys = day.deadlines.flatMap(e=>identify(e.game || e.subject));
+  const played = day.timed.filter(e=>categoryOf(e)==="gaming")
     .flatMap(e=>identify(e.subject)).find(key=>games[key]);
   const gameKeys = keys.filter(key=>games[key]);
-  return {keys, cover:priority[0] || played || gameKeys[0] || keys[0]};
+  const developed = developmentMajority(day) ? mostDevelopedKey(day) : null;
+  return {keys, cover:featuredKeys[0] || developed || deadlineKeys[0] || played || gameKeys[0] || keys[0]};
 }
 
+const datedScenes=new Map();
+for(const shot of screenshots) {
+  if(!shot.date) continue;
+  const names=datedScenes.get(shot.key) || new Set();
+  names.add(String(shot.scene).padStart(2,"0"));
+  datedScenes.set(shot.key, names);
+}
 export function scene(key, seed, thumb=false) {
   const set=catalog[key], i=seed%set.scenes.length;
   const file=thumb ? "thumbs/"+set.thumbs[i] : set.scenes[i];
+  return "./art/"+key+"/"+file+".webp";
+}
+// Day covers fall back to undated pool scenes so a dated capture stays on its calendar day.
+export function poolScene(key, seed, thumb=false) {
+  const set=catalog[key], dated=datedScenes.get(key);
+  const pool=set.scenes.map((name,i)=>({name,i})).filter(item=>!dated?.has(item.name));
+  const pick=(pool.length?pool:set.scenes.map((name,i)=>({name,i})))[seed%(pool.length||set.scenes.length)];
+  const file=thumb ? "thumbs/"+set.thumbs[pick.i] : set.scenes[pick.i];
   return "./art/"+key+"/"+file+".webp";
 }
 export function sceneByName(key, name, thumb=false) {
@@ -123,7 +170,9 @@ export function assignDayScreenshots(dates, getDay, shots) {
     const day=getDay(date), map=byDay.get(date);
     const played=mostPlayedGame(day);
     const gameKeys=dayArt(day).keys.filter(key=>games[key]);
-    const order=played ? [played, ...gameKeys.filter(key=>key!==played)] : gameKeys;
+    const developed=developmentMajority(day) ? developmentArtKeys(day) : [];
+    const order=[...developed, ...(played ? [played, ...gameKeys.filter(key=>key!==played)] : gameKeys)]
+      .filter((key,index,list)=>key && list.indexOf(key)===index);
     for(const key of order) {
       if(map.has(key)) continue;
       const index=unused.findIndex(shot=>shot.key===key && (!shot.date || shot.date<=date));
@@ -136,6 +185,15 @@ export function assignDayScreenshots(dates, getDay, shots) {
 }
 export function dayCoverChoice(day, date, assigned) {
   const shots=assigned || new Map();
+  const featured=day.journal?.some(e=>e.customFields?.calendar_highlight===true);
+  if(!featured && developmentMajority(day)) {
+    const developed=developmentArtKeys(day);
+    const featuredShot=developed.find(key=>games[key]&&shots.has(key)) || developed.find(key=>shots.has(key));
+    if(featuredShot) return {cover:featuredShot, scene:shots.get(featuredShot)};
+    const cover=dayArt(day).cover;
+    if(cover && shots.has(cover)) return {cover, scene:shots.get(cover)};
+    return {cover, scene:null};
+  }
   const played=mostPlayedGame(day);
   if(played && shots.has(played)) return {cover:played, scene:shots.get(played)};
   const cover=dayArt(day).cover;

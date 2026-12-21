@@ -1,7 +1,7 @@
 import { addDays, localDate } from "./core.js";
 import { buildIndex, groups, groupFor, intentions, weekBuckets, summarizeWeek, weekOf, nextMonth, format, duration } from "./calendar-model.js";
 import { catalog } from "./art-catalog.js";
-import { titles, games, apps, dayArt, recordArt, identify, nextVisit, scene, sceneByName, portrait, launchOrder, calendarCoverOverrides, assignDayScreenshots, dayCoverChoice } from "./calendar-art.js";
+import { titles, games, apps, dayArt, recordArt, identify, nextVisit, scene, poolScene, sceneByName, portrait, launchOrder, calendarCoverOverrides, assignDayScreenshots, dayCoverChoice } from "./calendar-art.js";
 import { screenshots } from "./calendar-screenshots.js";
 
 const $ = id => document.getElementById(id);
@@ -34,12 +34,15 @@ const entryLabel = (entry, featured=false) => {
 const visit = nextVisit();
 const dateSeed = date => visit + Math.floor(Date.parse(date)/86400000);
 const titleOf = key => titles[key][0];
-function avatar(key, alternate=false, extraClass="") {
-  return key ? `<img class="portrait${extraClass}" width="20" height="20" alt="" title="${esc(titleOf(key))}" loading="lazy" src="${portrait(key,alternate)}">` : "";
+function avatar(key, alternate=false, extraClass="", date=null) {
+  if(!key) return "";
+  const assigned=date ? assignedScenes(date).get(key) : null;
+  const src=assigned ? sceneByName(key, assigned, true) : portrait(key, alternate);
+  return `<img class="portrait${extraClass}" width="20" height="20" alt="" title="${esc(titleOf(key))}" loading="lazy" src="${src}">`;
 }
-const mark = (record,fallback="") => avatar(recordArt(record)[0]) || fallback;
-const sceneImg = (key, seed, thumb=true, name=null) =>
-  `<img class="scene" alt="" loading="lazy" decoding="async" src="${name?sceneByName(key,name,thumb):scene(key,seed,thumb)}">`;
+const mark = (record,fallback="", date=record?.date) => avatar(recordArt(record)[0], false, "", date) || fallback;
+const sceneImg = (key, seed, thumb=true, name=null, pool=false) =>
+  `<img class="scene" alt="" loading="lazy" decoding="async" src="${name?sceneByName(key,name,thumb):(pool?poolScene:scene)(key,seed,thumb)}">`;
 let screenshotDays = new Map();
 function assignedScenes(date) {
   return screenshotDays.get(date) || new Map();
@@ -51,8 +54,8 @@ function sceneForKey(key, date, seed) {
   const assigned=assignedScenes(date).get(key);
   if(assigned) return {seed, name:assigned};
   const override=calendarCoverOverrides[date];
-  if(override?.key===key) return {seed:override.scene, name:null};
-  return {seed, name:null};
+  if(override?.key===key) return {seed:override.scene, name:null, pool:false};
+  return {seed, name:null, pool:true};
 }
 
 // Banner selection is cosmetic and never writes to the tracker.
@@ -94,8 +97,8 @@ cycleBanner();
 
 function coverPicture(key,date) {
   const picked=sceneForKey(key,date,dateSeed(date));
-  return sceneImg(key,picked.seed,false,picked.name)+
-    `<span class="coverTitle">${avatar(key)}${esc(titleOf(key))}</span>`;
+  return sceneImg(key,picked.seed,false,picked.name,picked.pool)+
+    `<span class="coverTitle">${avatar(key,false,"",date)}${esc(titleOf(key))}</span>`;
 }
 function dayCover(date,day,detail=false) {
   const {keys}=dayArt(day);
@@ -103,7 +106,7 @@ function dayCover(date,day,detail=false) {
   if(!cover)return "";
   return `<div class="dayCover">${coverPicture(cover,date)}</div>`+
     (detail&&keys.length>1 ? `<div class="dayStrip" role="group" aria-label="Artwork for this day">${keys.map(key=>
-      `<button data-art="${key}" aria-label="Show ${esc(titleOf(key))} artwork" aria-pressed="${key===cover}">${avatar(key)}</button>`
+      `<button data-art="${key}" aria-label="Show ${esc(titleOf(key))} artwork" aria-pressed="${key===cover}">${avatar(key,false,"",date)}</button>`
     ).join("")}</div>` : "");
 }
 function orderJournal(entries) {
@@ -240,9 +243,9 @@ function deadlineLine(d, list=false) {
   const near=d.date===today ? "Today" : d.date===addDays(today,1) ? "Tomorrow" : "";
   const date=shortDate(d.date).split(" ");
   return `<button class="due" data-day="${esc(d.date)}" data-event="${esc(d.id)}">
-    ${key?sceneImg(key,dateSeed(d.date)+1+index.get(d.date).deadlines.indexOf(d)):""}
+    ${key?sceneImg(key,dateSeed(d.date)+1+index.get(d.date).deadlines.indexOf(d),true,assignedScenes(d.date).get(key)||null,true):""}
     <span class="badge ${near?'near':''}">${date[0]}<b>${date[1]}</b></span>
-    <span class="copy"><span class="game">${avatar(key)}${esc(d.game)}${near?`<em>${near}</em>`: ""}${estimation(d)?`<em class="${list?"estimatedTarget":""}">${list?"Estimated target date":"Est."}</em>`:""}${list && d.date.slice(0,4)!==today.slice(0,4)?' · '+d.date.slice(0,4):""}</span>
+    <span class="copy"><span class="game">${avatar(key,false,"",d.date)}${esc(d.game)}${near?`<em>${near}</em>`: ""}${estimation(d)?`<em class="${list?"estimatedTarget":""}">${list?"Estimated target date":"Est."}</em>`:""}${list && d.date.slice(0,4)!==today.slice(0,4)?' · '+d.date.slice(0,4):""}</span>
       <span class="dueTitle">${esc(d.title)}</span></span>${icon("right")}</button>`;
 }
 function dayCell(date) {
@@ -269,11 +272,11 @@ function dayCell(date) {
     done.length?done.length+" completed":"", ...highlights.map(e=>entryLabel(e,curated)), primary?.subject, ...deadlineGames,
   ].filter(Boolean).join(", ");
   return `<button class="day${isToday?" current":""}${date>today?" future":""}" data-date="${date}" tabindex="${date===focusDate?0:-1}" aria-label="${esc(activities)}" ${isToday?'aria-current="date"':""}>
-    ${cover?sceneImg(cover,dateSeed(date),true,coverScene):""}
+    ${cover?sceneImg(cover,dateSeed(date),true,coverScene,!coverScene):""}
     <span class="dateLine"><span class="dateNumber${month?" first":""}">${month}${number}</span>
       ${done.length?icon("check"):""}${minutes?`<strong><span class="longTime">${duration(minutes)}</span><span class="shortTime">${compact}</span></strong>`:""}</span>
     ${bar(day,Math.max(480,minutes))}
-    ${cover?`<span class="artLine" aria-hidden="true">${avatar(cover,false," compactCover")}${others.map(k=>avatar(k)).join("")}</span>`:""}
+    ${cover?`<span class="artLine" aria-hidden="true">${avatar(cover,false," compactCover",date)}${others.map(k=>avatar(k,false,"",date)).join("")}</span>`:""}
     ${primary?chip(primary,highlights.length===1?hidden:0,false,curated):""}
     ${secondary?chip(secondary,hidden,true,curated):""}
     ${journal.length>1?`<small class="mobileCount">+${journal.length-1}</small>`:""}
@@ -456,7 +459,7 @@ function entryDetail(e) {
   const name=state.categories?.find(c=>c.id===e.categoryId)?.name || groups[id];
   const extra=`${e.displacedActivity?`<p>Displaced ${esc(e.displacedActivity)}</p>`:""}${e.note?`<p>${esc(e.note)}</p>`:""}`;
   const related=recordArt(e).slice(1);
-  const details=related.length?`<div class="related">${related.map(key=>`<span>${avatar(key)}${esc(titleOf(key))}</span>`).join("")}</div>`:"";
+  const details=related.length?`<div class="related">${related.map(key=>`<span>${avatar(key,false,"",e.date)}${esc(titleOf(key))}</span>`).join("")}</div>`:"";
   const title=`<span class="session">${mark(e,color(id))}<span>${esc(e.subject)}</span>${e.minutes?`<strong>${duration(e.minutes)}</strong>`:""}</span>
     <span class="meta">${esc(name)} · ${esc(intentions[e.intention] || "Unclassified")}</span>`;
   return `<details class="entryDetail" data-entry-id="${esc(e.id)}" open><summary>${title}</summary>${details}${extra}</details>`;

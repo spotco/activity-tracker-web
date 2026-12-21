@@ -12,6 +12,7 @@ const state = {
     {date:"2026-12-06",minutes:5,categoryId:"day_job"},
     {date:"2026-12-05",minutes:17,categoryId:"life_admin"},
     {date:"2026-12-13",minutes:12,categoryId:"other"},
+    {date:"2026-12-13",minutes:8,categoryId:"social_media"},
     {date:"2026-12-11",minutes:null,customFields:{start_time:"2026-12-12T02:00:00-05:00"}},
   ],
   deadlines:[
@@ -62,6 +63,8 @@ test("Week starts, DST and year rollovers",()=>{
 });
 test("Legacy domains and custom categories follow the tracker",()=>{
   assert.equal(groupFor({categoryId:"day_job",domain:"other"}),"day_job");
+  assert.equal(groupFor({categoryId:"social_media"}),"social_media");
+  assert.equal(buildIndex(state,today).get("2026-12-13").times.social_media,8);
   assert.equal(groupFor({categoryId:"custom",domain:"development"}),"development");
   assert.equal(groupFor({categoryId:"custom"}),"other");
   assert.equal(groupFor({category:"maintenance"}),"maintenance");

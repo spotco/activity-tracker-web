@@ -1,6 +1,6 @@
 # Activity Tracker Calendar
 
-Static visual calendar for game time, development sessions, journal highlights, weekly reviews, and live-service deadlines — published via GitHub Pages.
+Static visual calendar for game time, development sessions, social media, journal highlights, weekly reviews, and live-service deadlines — published via GitHub Pages.
 
 ## Architecture
 

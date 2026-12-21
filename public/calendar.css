@@ -60,7 +60,7 @@ section,dialog,#peek{border:1px solid var(--border);background:var(--card);borde
 .bar i{min-width:2px}
 .bar i+i{border-left:1px solid var(--card)}
 .day .bar{height:6px}
-.gaming{background:var(--mint)}.development{background:#a88bfa}.life_admin{background:#ffbd71}.other{background:#78a9f8}.maintenance{background:#ec8fc6}.day_job{background:#77d2ef}
+.gaming{background:var(--mint)}.development{background:#a88bfa}.life_admin{background:#ffbd71}.other{background:#78a9f8}.maintenance{background:#ec8fc6}.day_job{background:#77d2ef}.social_media{background:#f28b82}
 .swatch{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
 .i-book{color:var(--gold)}.i-flag{color:var(--coral)}.i-check{color:var(--mint)}.i-chart{color:var(--accent)}
 .highlight,.dueChip{font-size:.875rem;line-height:1.3;color:#d1d4e6;min-height:18px}

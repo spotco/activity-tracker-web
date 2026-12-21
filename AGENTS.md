@@ -40,6 +40,7 @@ The Windows collector (`activity_tracker.pyw` + `activity_tracker_cli.py`) expor
 3. **Apply or curate entries:**
    - **Automated baseline:** run `node scripts/intake-foreground.mjs temp/foreground.json --apply` to write deterministic `windows-fg-*` entries into `data/entries/YYYY-MM.json` and rebuild `public/data/state.json`.
    - **Agent-curated grouping (preferred when browser hostnames / app names map cleanly to known projects/games):** edit `data/entries/YYYY-MM.json` directly using stable IDs (e.g., `foreground-YYYYMMDD-<date>-<slug>`), preserving exact `minutes` totals (balanced whole-minute rounding), setting `intention: "unclassified"` unless the user explicitly specified intent, and noting measured duration, browser hostnames, and hour bins in `note`.
+   - **Category policy (2026-12-21):** file Gemini chats and the Gemini desktop app, ChatGPT, GitHub (`github.com`, `raw.githubusercontent.com`), GitHub Pages (`*.github.io`), Colab, Flow, and Muse as `development`. File X (`x.com`, `twitter.com`) and Discord as `social_media`. Split mixed browser buckets by measured host minutes with the same balanced whole-minute rounding, and leave `domain_unknown` and unlisted hosts in `other`. The calendar shows Social media as its own category.
 4. **Updating journal entries, highlights, games, or deadlines:**
    - Journal entries (untimed): add to `data/entries/YYYY-MM.json` with `"minutes": null`.
    - Calendar highlights: set `customFields.calendar_highlight: true` and optional `customFields.calendar_caption` (<= 60 chars) on untimed journal entries in `data/entries/YYYY-MM.json`.
@@ -58,5 +59,6 @@ The Windows collector (`activity_tracker.pyw` + `activity_tracker_cli.py`) expor
 
 - Never invent durations for untimed journal entries (`minutes: null`).
 - Never mark foreground-observed sessions as `planned` or `distraction` unless explicitly confirmed by the user; default is `unclassified`.
+- Classify Gemini, ChatGPT, GitHub, GitHub Pages, Colab, Flow, and Muse as `development`. Classify X and Discord as `social_media`. Do not leave those named hosts inside an Other browser bucket.
 - Never infer exact cutoff times for date-only deadlines or auto-close past open deadlines.
 - Keep `public/` 100% static with relative (`./`) paths and zero build-time npm dependencies.

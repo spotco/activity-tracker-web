@@ -2,7 +2,7 @@ import { addDays } from "./core.js";
 
 export const groups = {
   gaming: "Gaming", development: "Development", maintenance: "Maintenance",
-  day_job: "Day job", life_admin: "Life & admin", other: "Other",
+  day_job: "Day job", social_media: "Social media", life_admin: "Life & admin", other: "Other",
 };
 export const intentions = {
   planned: "Planned", necessary: "Unexpected but necessary",

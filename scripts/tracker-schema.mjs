@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import path from "node:path";
 
 export const VALID_INTENTIONS = new Set(["planned", "necessary", "distraction", "unclassified"]);
-export const VALID_DOMAINS = new Set(["gaming", "development", "maintenance", "life_admin", "other"]);
+export const VALID_DOMAINS = new Set(["gaming", "development", "maintenance", "life_admin", "social_media", "other"]);
 export const VALID_TIERS = new Set(["main", "secondary", "optional", "backlog", "future"]);
 export const VALID_PLAN_STATUSES = new Set(["planned", "completed", "displaced", "skipped"]);
 export const VALID_DATE_QUALITY = new Set(["confirmed", "estimated"]);

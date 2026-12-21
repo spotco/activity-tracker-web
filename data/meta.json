@@ -73,6 +73,18 @@
       "metadata": {}
     },
     {
+      "id": "social_media",
+      "name": "Social media",
+      "description": "X and Discord foreground time. Tracked separately from Development and Other.",
+      "parentId": null,
+      "color": null,
+      "icon": null,
+      "sortOrder": 15,
+      "active": true,
+      "legacyDomain": "social_media",
+      "metadata": {}
+    },
+    {
       "id": "day_job",
       "name": "Day Job",
       "description": "Paid employment: feature development, meetings, reviews, debugging, and other professional activities.",

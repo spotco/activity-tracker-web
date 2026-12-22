@@ -198,6 +198,24 @@
     },
     {
       "recordType": "session",
+      "recordId": "estimated-20261222-genshin-until-2am",
+      "key": "start_time",
+      "value": "2026-12-22T01:36:03-05:00"
+    },
+    {
+      "recordType": "session",
+      "recordId": "journal-20261222-genshin-novokitezhgrad",
+      "key": "calendar_highlight",
+      "value": true
+    },
+    {
+      "recordType": "session",
+      "recordId": "journal-20261222-genshin-novokitezhgrad",
+      "key": "calendar_caption",
+      "value": "Genshin: Novokitezhgrad ~30%"
+    },
+    {
+      "recordType": "session",
       "recordId": "journal-20261221-hsr-47-story-boss",
       "key": "calendar_highlight",
       "value": true
@@ -296,11 +314,11 @@
       "id": "genshin",
       "name": "Genshin Impact",
       "tier": "main",
-      "progress": "Nov 27 (~58m): block-smashing, a Tsaritsa quest stage, Odette and Vodyanitsa FINAL dailies, resin. Nov 26: finished Version 7.2 main story (~3h from 11 PM). Nov 22: most second half; Nov 18: Act 1 + one daily-gated quest round. Odette/Vodyanitsa chains finished. Exploration bonus, Tsaritsa quest chain and block-smashing completion unconfirmed. Dec 16: obtained Tsaritsa after ~150 pulls, losing the 50/50 along the way.",
-      "next": "Explore Novokitezhgrad/Wingspan Peak for 400 Primogems by Jan 26, 2027; verify story bonus claim by Dec 15. Odette/Vodyanitsa daily quest finales done. Continue Tsaritsa stages or block-smashing only if unfinished.",
+      "progress": "Dec 21–22: exploring new zone Novokitezhgrad and doing world quests; reached ~30% exploration (Dec 21 foreground ~61m incl. HoYoPlay; Dec 22 early morning ~21m measured through 01:36 EST plus ~24m user-assumed play until ~2:00 AM EST). Wingspan Peak and full exploration-bonus reward claim remain unfinished/unconfirmed. Dec 16: obtained Tsaritsa after ~150 pulls, losing the 50/50 along the way. Nov 26–27: finished Version 7.2 main story (~3h), block-smashing, a Tsaritsa quest stage, Odette and Vodyanitsa FINAL dailies, and resin; Tsaritsa quest chain and block-smashing completion unconfirmed.",
+      "next": "Continue Novokitezhgrad (~30%) and Wingspan Peak exploration and world quests for the 400-Primogem Where Kristall Roots Run Deep bonus by Jan 26, 2027. Check Version 7.3 limited events (A Study in Divergence by Dec 28; Wind's Refrain Dec 31–Jan 18).",
       "customFields": {},
       "sortOrder": 1,
-      "updatedAt": "2026-12-16T06:37:45.313Z"
+      "updatedAt": "2026-12-22T06:36:49.000Z"
     },
     {
       "id": "aniimo",
@@ -1175,12 +1193,12 @@
       "dateQuality": "confirmed",
       "priority": "hard",
       "done": false,
-      "notes": "Version 7.2 new Snezhnaya regions Novokitezhgrad and Wingspan Peak. Complete the corresponding exploration missions to collect the limited-time bonus of 400 Primogems before Jan 26, 2027 at 14:59 (published event/server time; check the in-game countdown for your server). Exploration remains available afterward; the extra reward expires. Prior 7.0 first-patch Snezhnaya exploration reported complete Nov 3.",
+      "notes": "Version 7.2 new Snezhnaya regions Novokitezhgrad and Wingspan Peak. As of Dec 21–22, 2026, user is doing Novokitezhgrad exploration and world quests and has reached ~30% exploration; Wingspan Peak progress and bonus claim remain open/unconfirmed. Complete the corresponding exploration missions to collect the limited-time bonus of 400 Primogems before Jan 26, 2027 at 14:59 (published event/server time; check the in-game countdown for your server). Exploration remains available afterward; the extra reward expires. Prior 7.0 first-patch Snezhnaya exploration reported complete Nov 3.",
       "sourceUrl": "https://genshin.hoyoverse.com/m/en/news/detail/167187",
       "checkedOn": "2026-11-04",
       "customFields": {},
       "createdAt": "2026-11-04T07:41:15.546Z",
-      "updatedAt": "2026-11-04T07:41:15.546Z"
+      "updatedAt": "2026-12-22T06:36:49.000Z"
     },
     {
       "id": "soc_astrarium_milestones_2027",
@@ -1244,6 +1262,43 @@
     }
   ],
   "entries": [
+    {
+      "id": "estimated-20261222-genshin-until-2am",
+      "date": "2026-12-22",
+      "minutes": 24,
+      "domain": "gaming",
+      "category": "gaming",
+      "categoryId": "gaming",
+      "subject": "Genshin Impact — Novokitezhgrad exploration & world quests (assumed until ~2:00 AM)",
+      "intention": "planned",
+      "plannedSessionId": null,
+      "displacedActivity": "",
+      "note": "ASSUMED / PROJECTED duration requested by user at 2026-12-22T01:36:03-05:00 ('assuming I'm playing until ~2am today'); not yet measured by the Windows foreground tracker. Covers the ~24m remaining window from 01:36 to ~02:00 EST alongside the 21m measured foreground through 01:36:49 EST (foreground-20261221T0953-2026-12-22-genshin; ~45m combined on Dec 22). Activity: new zone Novokitezhgrad exploration and world quests (~30% exploration reached). On the next post-02:00 full foreground ingest for 2026-12-22, remove or reconcile this assumed entry so it is not double-counted with measured foreground time.",
+      "customFields": {
+        "start_time": "2026-12-22T01:36:03-05:00"
+      },
+      "createdAt": "2026-12-22T06:36:49.000Z",
+      "updatedAt": "2026-12-22T06:36:49.000Z"
+    },
+    {
+      "id": "journal-20261222-genshin-novokitezhgrad",
+      "date": "2026-12-22",
+      "minutes": null,
+      "domain": "gaming",
+      "category": "gaming",
+      "categoryId": "gaming",
+      "subject": "Genshin Impact — Novokitezhgrad exploration & world quests (~30%)",
+      "intention": "planned",
+      "plannedSessionId": null,
+      "displacedActivity": "",
+      "note": "User update at 01:36 EST: exploring the new Version 7.2 Snezhnaya zone Novokitezhgrad and doing world quests across Dec 21 evening (61m foreground incl. HoYoPlay, with Novokitezhgrad screenshots at 20:19 and 22:00) into Dec 22 early morning (21m measured foreground through 01:36:49 EST plus ~24m assumed until ~2:00 AM EST). Reached ~30% exploration in Novokitezhgrad. Wingspan Peak progress and the 400-Primogem 'Where Kristall Roots Run Deep' bonus (cutoff Jan 26, 2027) remain open/unconfirmed.",
+      "customFields": {
+        "calendar_highlight": true,
+        "calendar_caption": "Genshin: Novokitezhgrad ~30%"
+      },
+      "createdAt": "2026-12-22T06:36:49.000Z",
+      "updatedAt": "2026-12-22T06:36:49.000Z"
+    },
     {
       "id": "foreground-20261221T0953-2026-12-22-agy-web",
       "date": "2026-12-22",
@@ -1327,18 +1382,18 @@
     {
       "id": "foreground-20261221T0953-2026-12-22-genshin",
       "date": "2026-12-22",
-      "minutes": 11,
+      "minutes": 21,
       "domain": "gaming",
       "category": "gaming",
       "categoryId": "gaming",
-      "subject": "Genshin Impact",
-      "intention": "unclassified",
+      "subject": "Genshin Impact — Novokitezhgrad exploration & world quests",
+      "intention": "planned",
       "plannedSessionId": null,
       "displacedActivity": "",
-      "note": "Windows foreground export 2026-12-22T00:40:40-05:00 (tracking started 2026-12-21T09:53:50-05:00; disjoint from earlier 2026-12-20T12:38:14-05:00 prefix foreground-20261220T1238-*; 5s polling, 300s idle threshold). Aggregate: 11.185m measured, 11m after balanced whole-minute rounding. GenshinImpact.exe 11.18m. Hour bin: 00:00 11.18m. Brave History matched Novokitezhgrad / trapped miners crystal puzzle guides on YouTube (00:28–00:30). Foreground time may be fragmented; intention and per-task duration split are unconfirmed.",
+      "note": "Windows foreground export 2026-12-22T01:36:49-05:00 (tracking started 2026-12-21T09:53:50-05:00; supersedes earlier 00:40:40 snapshot of 11.185m for Genshin only; 5s polling, 300s idle threshold). Measured GenshinImpact.exe 21.454m (21m rounded). Hour bins: 00:00 17.70m; 01:00 3.76m (through 01:36:49). Brave History matched Novokitezhgrad / trapped miners crystal puzzle guides on YouTube (00:28–00:30). User confirms doing new zone Novokitezhgrad exploration and world quests, reaching ~30% exploration; remaining play assumed until ~2:00 AM EST is tracked separately in estimated-20261222-genshin-until-2am. Other Dec 22 foreground entries remain at the 00:40:40 snapshot until the next full foreground ingest.",
       "customFields": {},
       "createdAt": "2026-12-22T05:40:40.864Z",
-      "updatedAt": "2026-12-22T05:40:40.864Z"
+      "updatedAt": "2026-12-22T06:36:49.000Z"
     },
     {
       "id": "foreground-20261221T0953-2026-12-22-social-media",
@@ -1511,10 +1566,10 @@
       "intention": "unclassified",
       "plannedSessionId": null,
       "displacedActivity": "",
-      "note": "Windows foreground export 2026-12-22T00:40:40-05:00 (tracking started 2026-12-21T09:53:50-05:00; disjoint from earlier 2026-12-20T12:38:14-05:00 prefix foreground-20261220T1238-*; 5s polling, 300s idle threshold). Aggregate: 61.442m measured, 61m after balanced whole-minute rounding. GenshinImpact.exe 56.85m; HYP.exe (HoYoPlay launcher) 4.59m. Hour bins: 16:00 0.33m; 18:00 HYP 2.34m; 19:00 0.24m + HYP 2.25m; 20:00 20.13m; 21:00 14.56m; 22:00 21.58m. Local screenshots captured at 20:19:32 and 22:00:18 (imported to calendar art). Foreground time may be fragmented; intention and per-task duration split are unconfirmed.",
+      "note": "Windows foreground export 2026-12-22T00:40:40-05:00 (tracking started 2026-12-21T09:53:50-05:00; disjoint from earlier 2026-12-20T12:38:14-05:00 prefix foreground-20261220T1238-*; 5s polling, 300s idle threshold). Aggregate: 61.442m measured, 61m after balanced whole-minute rounding. GenshinImpact.exe 56.85m; HYP.exe (HoYoPlay launcher) 4.59m. Hour bins: 16:00 0.33m; 18:00 HYP 2.34m; 19:00 0.24m + HYP 2.25m; 20:00 20.13m; 21:00 14.56m; 22:00 21.58m. Local Novokitezhgrad screenshots captured at 20:19:32 and 22:00:18 (imported to calendar art). Correlated with user's Dec 21–22 Novokitezhgrad exploration and world quests (~30% exploration reached; see journal-20261222-genshin-novokitezhgrad). Foreground time may be fragmented; intention and per-task duration split are unconfirmed.",
       "customFields": {},
       "createdAt": "2026-12-22T05:40:40.864Z",
-      "updatedAt": "2026-12-22T05:40:40.864Z"
+      "updatedAt": "2026-12-22T06:36:49.000Z"
     },
     {
       "id": "foreground-20261221T0953-2026-12-21-github-colab",

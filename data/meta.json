@@ -212,11 +212,11 @@
       "id": "genshin",
       "name": "Genshin Impact",
       "tier": "main",
-      "progress": "Nov 27 (~58m): block-smashing, a Tsaritsa quest stage, Odette and Vodyanitsa FINAL dailies, resin. Nov 26: finished Version 7.2 main story (~3h from 11 PM). Nov 22: most second half; Nov 18: Act 1 + one daily-gated quest round. Odette/Vodyanitsa chains finished. Exploration bonus, Tsaritsa quest chain and block-smashing completion unconfirmed. Dec 16: obtained Tsaritsa after ~150 pulls, losing the 50/50 along the way.",
-      "next": "Explore Novokitezhgrad/Wingspan Peak for 400 Primogems by Jan 26, 2027; verify story bonus claim by Dec 15. Odette/Vodyanitsa daily quest finales done. Continue Tsaritsa stages or block-smashing only if unfinished.",
+      "progress": "Dec 21–22: exploring new zone Novokitezhgrad and doing world quests; reached ~30% exploration (Dec 21 foreground ~61m incl. HoYoPlay; Dec 22 early morning ~21m measured through 01:36 EST plus ~24m user-assumed play until ~2:00 AM EST). Wingspan Peak and full exploration-bonus reward claim remain unfinished/unconfirmed. Dec 16: obtained Tsaritsa after ~150 pulls, losing the 50/50 along the way. Nov 26–27: finished Version 7.2 main story (~3h), block-smashing, a Tsaritsa quest stage, Odette and Vodyanitsa FINAL dailies, and resin; Tsaritsa quest chain and block-smashing completion unconfirmed.",
+      "next": "Continue Novokitezhgrad (~30%) and Wingspan Peak exploration and world quests for the 400-Primogem Where Kristall Roots Run Deep bonus by Jan 26, 2027. Check Version 7.3 limited events (A Study in Divergence by Dec 28; Wind's Refrain Dec 31–Jan 18).",
       "customFields": {},
       "sortOrder": 1,
-      "updatedAt": "2026-12-16T06:37:45.313Z"
+      "updatedAt": "2026-12-22T06:36:49.000Z"
     },
     {
       "id": "aniimo",
@@ -1091,12 +1091,12 @@
       "dateQuality": "confirmed",
       "priority": "hard",
       "done": false,
-      "notes": "Version 7.2 new Snezhnaya regions Novokitezhgrad and Wingspan Peak. Complete the corresponding exploration missions to collect the limited-time bonus of 400 Primogems before Jan 26, 2027 at 14:59 (published event/server time; check the in-game countdown for your server). Exploration remains available afterward; the extra reward expires. Prior 7.0 first-patch Snezhnaya exploration reported complete Nov 3.",
+      "notes": "Version 7.2 new Snezhnaya regions Novokitezhgrad and Wingspan Peak. As of Dec 21–22, 2026, user is doing Novokitezhgrad exploration and world quests and has reached ~30% exploration; Wingspan Peak progress and bonus claim remain open/unconfirmed. Complete the corresponding exploration missions to collect the limited-time bonus of 400 Primogems before Jan 26, 2027 at 14:59 (published event/server time; check the in-game countdown for your server). Exploration remains available afterward; the extra reward expires. Prior 7.0 first-patch Snezhnaya exploration reported complete Nov 3.",
       "sourceUrl": "https://genshin.hoyoverse.com/m/en/news/detail/167187",
       "checkedOn": "2026-11-04",
       "customFields": {},
       "createdAt": "2026-11-04T07:41:15.546Z",
-      "updatedAt": "2026-11-04T07:41:15.546Z"
+      "updatedAt": "2026-12-22T06:36:49.000Z"
     },
     {
       "id": "soc_astrarium_milestones_2027",

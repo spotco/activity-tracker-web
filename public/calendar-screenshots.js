@@ -169,5 +169,75 @@ export const screenshots = [
     "key": "robeats",
     "scene": "33",
     "date": "2026-12-21"
+  },
+  {
+    "key": "genshin",
+    "scene": "13",
+    "date": "2026-11-13"
+  },
+  {
+    "key": "genshin",
+    "scene": "14",
+    "date": "2026-11-18"
+  },
+  {
+    "key": "genshin",
+    "scene": "15",
+    "date": "2026-11-18"
+  },
+  {
+    "key": "genshin",
+    "scene": "16",
+    "date": "2026-11-18"
+  },
+  {
+    "key": "genshin",
+    "scene": "17",
+    "date": "2026-11-18"
+  },
+  {
+    "key": "genshin",
+    "scene": "18",
+    "date": "2026-11-18"
+  },
+  {
+    "key": "genshin",
+    "scene": "19",
+    "date": "2026-11-18"
+  },
+  {
+    "key": "genshin",
+    "scene": "20",
+    "date": "2026-11-18"
+  },
+  {
+    "key": "genshin",
+    "scene": "21",
+    "date": "2026-11-27"
+  },
+  {
+    "key": "genshin",
+    "scene": "22",
+    "date": "2026-11-27"
+  },
+  {
+    "key": "heart",
+    "scene": "15",
+    "date": "2026-12-21"
+  },
+  {
+    "key": "heart",
+    "scene": "16",
+    "date": "2026-12-21"
+  },
+  {
+    "key": "genshin",
+    "scene": "23",
+    "date": "2026-12-21"
+  },
+  {
+    "key": "genshin",
+    "scene": "24",
+    "date": "2026-12-21"
   }
 ];

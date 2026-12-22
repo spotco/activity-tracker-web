@@ -77,7 +77,161 @@
       "date": "2026-12-20",
       "scene": "19.webp",
       "bytes": 930207
+    },
+    {
+      "sha256": "7cc888163383477f277b7edda08b2872f71b871edb0281c9f3a0c0e34b592033",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261113165724.png",
+      "captured_at": "2026-11-13T16:57:24",
+      "date": "2026-11-13",
+      "scene": "13.webp",
+      "bytes": 3053575
+    },
+    {
+      "sha256": "9ce9696a52b37da05f154092dcf22eea6203c95dc8275c4e3f7d95cb3e581fc0",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261118201448.png",
+      "captured_at": "2026-11-18T20:14:48",
+      "date": "2026-11-18",
+      "scene": "14.webp",
+      "bytes": 3203239
+    },
+    {
+      "sha256": "82d5e738a838de8fa8ae391445f13fae338872e4473ee1165dbc5d7b0fed4c73",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261118202013.png",
+      "captured_at": "2026-11-18T20:20:13",
+      "date": "2026-11-18",
+      "scene": "15.webp",
+      "bytes": 3174618
+    },
+    {
+      "sha256": "ab86a5761f6c43e1f870a9d2e65204463e9f5eb7d6b5a259e0ae3d9afc6612ee",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261118202600.png",
+      "captured_at": "2026-11-18T20:26:00",
+      "date": "2026-11-18",
+      "scene": "16.webp",
+      "bytes": 2901817
+    },
+    {
+      "sha256": "21673738c7b1d584f419c223babde716f6e08f8b12347bd797fe3951776c3423",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261118203038.png",
+      "captured_at": "2026-11-18T20:30:38",
+      "date": "2026-11-18",
+      "scene": "17.webp",
+      "bytes": 2876124
+    },
+    {
+      "sha256": "e1f219b1d8895d09410ddc89744b535fa5eaf9404ce360c71301c787035e0331",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261118205542.png",
+      "captured_at": "2026-11-18T20:55:42",
+      "date": "2026-11-18",
+      "scene": "18.webp",
+      "bytes": 2852499
+    },
+    {
+      "sha256": "3b9d6cf1d246c5b86bcbb96834fdbcf54d74884be679644033ab0350e6ee6f6d",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261118211156.png",
+      "captured_at": "2026-11-18T21:11:56",
+      "date": "2026-11-18",
+      "scene": "19.webp",
+      "bytes": 3031649
+    },
+    {
+      "sha256": "f975a7c7f498bd51bd94344d8d2709c666fd08c94c8fc679a10eee00bf276ab4",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261118214246.png",
+      "captured_at": "2026-11-18T21:42:46",
+      "date": "2026-11-18",
+      "scene": "20.webp",
+      "bytes": 2893166
+    },
+    {
+      "sha256": "51401b8e02b30b59bc2a30c506cb414c1a9dc63dddc54c11d4461f51ab4efb03",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261127214157.png",
+      "captured_at": "2026-11-27T21:41:57",
+      "date": "2026-11-27",
+      "scene": "21.webp",
+      "bytes": 2862708
+    },
+    {
+      "sha256": "c92fb19187ba6fdf04bd26dc6d1ec15162d4ab767afb85f8807262429d8e8245",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261127214237.png",
+      "captured_at": "2026-11-27T21:42:37",
+      "date": "2026-11-27",
+      "scene": "22.webp",
+      "bytes": 2667384
+    },
+    {
+      "sha256": "48e22267846c0cb19a68ac3cc9406da7fce6062a6c771f9c8801d75935fbd43b",
+      "appid": "4025700",
+      "key": "heart",
+      "game_name": "Heartopia",
+      "filename": "20261221161537_1.jpg",
+      "captured_at": "2026-12-21T16:15:37",
+      "date": "2026-12-21",
+      "scene": "15.webp",
+      "bytes": 740343
+    },
+    {
+      "sha256": "3e0a15114502cb644a51797a9134c1219604826b0b532f904a08050e2f2f25cf",
+      "appid": "4025700",
+      "key": "heart",
+      "game_name": "Heartopia",
+      "filename": "20261221170422_1.jpg",
+      "captured_at": "2026-12-21T17:04:22",
+      "date": "2026-12-21",
+      "scene": "16.webp",
+      "bytes": 447957
+    },
+    {
+      "sha256": "bdd631c971eb2b7d17f39e81d58ba4eba3e40a8c4559f4f349725c1f545bc77c",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261221201932.png",
+      "captured_at": "2026-12-21T20:19:32",
+      "date": "2026-12-21",
+      "scene": "23.webp",
+      "bytes": 2266340
+    },
+    {
+      "sha256": "eab0faa5cc1317d0f2e1401e6fe31b6d61c4d238c40bc9eb352fee0ed9bffebc",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261221220018.png",
+      "captured_at": "2026-12-21T22:00:18",
+      "date": "2026-12-21",
+      "scene": "24.webp",
+      "bytes": 2522677
     }
   ],
-  "updated": "2026-12-21T00:36:04-05:00"
+  "updated": "2026-12-22T00:44:17-05:00"
 }

@@ -2,7 +2,7 @@
 
 This repository hosts the static visual Activity Tracker Calendar on GitHub Pages (`public/`) and stores its canonical `schemaVersion: 1` tracker data in Git (`data/`).
 
-All legacy web forms/dashboard UIs and server backends have been removed. **All data updates happen via files in `data/`, rebuilt into `public/data/state.json`, validated, and pushed to `main`.**
+All legacy web forms/dashboard UIs and server backends have been removed. **All data updates happen via files in `data/`, rebuilt into `public/data/state.json`, validated, and pushed to `master`.**
 
 ## Repository Layout
 
@@ -55,7 +55,7 @@ The Windows collector (`activity_tracker.pyw` + `activity_tracker_cli.py`) expor
    `npm test` checks canonical data validity, `public/data/state.json` sync, artwork catalog sync, calendar model logic, and intake logic.
 6. **Commit & Publish:**
    - Stage only intended `data/`, `public/data/state.json`, and any artwork changes (never commit `temp/`).
-   - Push to `main`. GitHub Actions (`.github/workflows/deploy-pages.yml`) validates and deploys `public/` to GitHub Pages automatically.
+   - Push to `master`. GitHub Actions (`.github/workflows/deploy-pages.yml`) validates and deploys `public/` to GitHub Pages automatically.
 
 ## Invariants
 

@@ -9,7 +9,7 @@ Static visual calendar for game time, development sessions, social media, journa
   - `data/meta.json` — preferences, categories, custom field definitions, games, dailies, planned sessions, and deadlines.
   - `data/entries/YYYY-MM.json` — monthly session and journal records (`schemaVersion: 1`).
 - **Published payload (`public/data/state.json`):** Validated and generated from `data/` via `npm run build`.
-- **Deployment:** `.github/workflows/deploy-pages.yml` validates state, artwork, and tests on every push to `main`, then deploys `public/` to GitHub Pages.
+- **Deployment:** `.github/workflows/deploy-pages.yml` validates state, artwork, and tests on every push to `master`, then deploys `public/` to GitHub Pages.
 
 ## Common Commands (Node 20+, no `npm install` required)
 

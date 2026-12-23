@@ -239,5 +239,15 @@ export const screenshots = [
     "key": "genshin",
     "scene": "24",
     "date": "2026-12-21"
+  },
+  {
+    "key": "robeats",
+    "scene": "34",
+    "date": "2026-12-22"
+  },
+  {
+    "key": "github",
+    "scene": "05",
+    "date": "2026-12-23"
   }
 ];

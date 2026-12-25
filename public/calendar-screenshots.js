@@ -241,6 +241,16 @@ export const screenshots = [
     "date": "2026-12-21"
   },
   {
+    "key": "robeats",
+    "scene": "34",
+    "date": "2026-12-22"
+  },
+  {
+    "key": "github",
+    "scene": "05",
+    "date": "2026-12-23"
+  },
+  {
     "key": "soc",
     "scene": "20",
     "date": "2026-12-23"

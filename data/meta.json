@@ -276,11 +276,11 @@
       "id": "hsr",
       "name": "Honkai: Star Rail",
       "tier": "secondary",
-      "progress": "Dec 21: played Version 4.7 Planarcadia story almost to the end and beat the space-baby boss (Divine Skull of Indulgence / Embryo of Philosophy Madness). Remaining ending after the boss is unconfirmed.",
-      "next": "Finish the remaining 4.7 Trailblaze Mission ending if still outstanding; limited 4.7 event claims remain separate from the permanently available story.",
+      "progress": "Dec 24–25: After earlier Dec 21 plan to drop HSR post-4.7 story/space-baby boss (Divine Skull of Indulgence), user is reconsidering keeping it to automate dailies/endgame on spzeni1 via Proton (inspired by spotco_uma, sword_of_convallaria_spotco, genshin_spotco); HSR installed on spzeni1 with DWProton (star_rail_spotco) on Dec 25.",
+      "next": "Evaluate small daily-loop automation prototype on spzeni1 (DWProton) before committing to endgame automation; 4.7 story ending remains unconfirmed.",
       "customFields": {},
       "sortOrder": 7,
-      "updatedAt": "2026-12-21T15:03:24.553Z"
+      "updatedAt": "2026-12-25T07:21:38.000Z"
     },
     {
       "id": "heart",

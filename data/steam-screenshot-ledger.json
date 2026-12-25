@@ -231,7 +231,29 @@
       "date": "2026-12-21",
       "scene": "24.webp",
       "bytes": 2522677
+    },
+    {
+      "sha256": "a2cbe7cd208b0cb3581d95c80902ac4cc3950a7b4eb7dc65f1524dcf6cf9afeb",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261223231354_1.jpg",
+      "captured_at": "2026-12-23T23:13:54",
+      "date": "2026-12-23",
+      "scene": "20.webp",
+      "bytes": 759850
+    },
+    {
+      "sha256": "070f081ac913d6f29f2f00eb6534cfb61c5ad53cc128c14f94dd639fafa10f5a",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261224002138_1.jpg",
+      "captured_at": "2026-12-24T00:21:38",
+      "date": "2026-12-24",
+      "scene": "21.webp",
+      "bytes": 887513
     }
   ],
-  "updated": "2026-12-22T00:44:17-05:00"
+  "updated": "2026-12-25T02:29:12-05:00"
 }

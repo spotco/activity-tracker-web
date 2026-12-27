@@ -253,7 +253,106 @@
       "date": "2026-12-24",
       "scene": "21.webp",
       "bytes": 887513
+    },
+    {
+      "sha256": "6177236bb358a171f9261b0458169e5a80daaa2f37022bde2d4d2dc4d5238415",
+      "appid": "4025700",
+      "key": "heart",
+      "game_name": "Heartopia",
+      "filename": "20261225023634_1.jpg",
+      "captured_at": "2026-12-25T02:36:34",
+      "date": "2026-12-25",
+      "scene": "17.webp",
+      "bytes": 403588
+    },
+    {
+      "sha256": "79d6f8e3cb719e685bd1b4c0738b4911fa12698c29bf842cb791e1944c473a6a",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261225171217.png",
+      "captured_at": "2026-12-25T17:12:17",
+      "date": "2026-12-25",
+      "scene": "25.webp",
+      "bytes": 2674135
+    },
+    {
+      "sha256": "4990aadce02ce1940dbb02782112dbf33e601c32780d60bd1721e1054e52d27c",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261225172053.png",
+      "captured_at": "2026-12-25T17:20:53",
+      "date": "2026-12-25",
+      "scene": "26.webp",
+      "bytes": 2243762
+    },
+    {
+      "sha256": "16191f9b5536c9f7193f2513c8e8660acf8d135b36c7da1b3b7666c255754321",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261226003330.png",
+      "captured_at": "2026-12-26T00:33:30",
+      "date": "2026-12-26",
+      "scene": "27.webp",
+      "bytes": 2488504
+    },
+    {
+      "sha256": "388e32a90cd79bc33418e1ee1d358731693feb3ecb0cf7be0d998a2c75c64cc9",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261226125623_1.jpg",
+      "captured_at": "2026-12-26T12:56:23",
+      "date": "2026-12-26",
+      "scene": "22.webp",
+      "bytes": 744470
+    },
+    {
+      "sha256": "86dcc2606d5ef92002da745a0e60df5ee48fd0bc31c9d19d6b476fce03c0e098",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261226125726_1.jpg",
+      "captured_at": "2026-12-26T12:57:26",
+      "date": "2026-12-26",
+      "scene": "23.webp",
+      "bytes": 1156953
+    },
+    {
+      "sha256": "86401baf6374073f98d371250cd593ca1231c86244cfe2a136ea43fd738adf7a",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261226125908_1.jpg",
+      "captured_at": "2026-12-26T12:59:08",
+      "date": "2026-12-26",
+      "scene": "24.webp",
+      "bytes": 1090222
+    },
+    {
+      "sha256": "a7ddb5e1dabf1c0326ee0f767be28deacd3648b76b73747692f89b7a642b66d4",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20261226132057_1.jpg",
+      "captured_at": "2026-12-26T13:20:57",
+      "date": "2026-12-26",
+      "scene": "25.webp",
+      "bytes": 1113023
+    },
+    {
+      "sha256": "9710781a81306009c256a9cf4a744b089e34e4adad01268b89f10f9fa3793a6f",
+      "appid": "genshin-local",
+      "key": "genshin",
+      "game_name": "Genshin Impact",
+      "filename": "20261227014503.png",
+      "captured_at": "2026-12-27T01:45:03",
+      "date": "2026-12-27",
+      "scene": "28.webp",
+      "bytes": 2292890
     }
   ],
-  "updated": "2026-12-25T02:29:12-05:00"
+  "updated": "2026-12-27T02:00:32-05:00"
 }

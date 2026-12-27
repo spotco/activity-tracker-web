@@ -260,6 +260,51 @@
       "key": "soc",
       "scene": "21",
       "date": "2026-12-24"
+    },
+    {
+      "key": "heart",
+      "scene": "17",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "genshin",
+      "scene": "25",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "genshin",
+      "scene": "26",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "genshin",
+      "scene": "27",
+      "date": "2026-12-26"
+    },
+    {
+      "key": "soc",
+      "scene": "22",
+      "date": "2026-12-26"
+    },
+    {
+      "key": "soc",
+      "scene": "23",
+      "date": "2026-12-26"
+    },
+    {
+      "key": "soc",
+      "scene": "24",
+      "date": "2026-12-26"
+    },
+    {
+      "key": "soc",
+      "scene": "25",
+      "date": "2026-12-26"
+    },
+    {
+      "key": "genshin",
+      "scene": "28",
+      "date": "2026-12-27"
     }
   ]
 }

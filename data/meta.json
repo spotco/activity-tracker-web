@@ -212,11 +212,11 @@
       "id": "genshin",
       "name": "Genshin Impact",
       "tier": "main",
-      "progress": "Dec 21–22: exploring new zone Novokitezhgrad and doing world quests; reached ~30% exploration (Dec 21 foreground ~61m incl. HoYoPlay; Dec 22 early morning ~21m measured through 01:36 EST plus ~24m user-assumed play until ~2:00 AM EST). Wingspan Peak and full exploration-bonus reward claim remain unfinished/unconfirmed. Dec 16: obtained Tsaritsa after ~150 pulls, losing the 50/50 along the way. Nov 26–27: finished Version 7.2 main story (~3h), block-smashing, a Tsaritsa quest stage, Odette and Vodyanitsa FINAL dailies, and resin; Tsaritsa quest chain and block-smashing completion unconfirmed.",
-      "next": "Continue Novokitezhgrad (~30%) and Wingspan Peak exploration and world quests for the 400-Primogem Where Kristall Roots Run Deep bonus by Jan 26, 2027. Check Version 7.3 limited events (A Study in Divergence by Dec 28; Wind's Refrain Dec 31–Jan 18).",
+      "progress": "Dec 25–27: continued heavy Genshin Impact play (~95m Dec 25, ~37m Dec 26, ~37m Dec 27; 4 local screenshots) bringing Novokitezhgrad exploration up to 50% (user-reported in Gemini chat dfe5bd26 on Dec 27 19:02 EST, up from ~30% on Dec 22). Wingspan Peak and full exploration-bonus reward claim remain open/unconfirmed. Dec 16: obtained Tsaritsa after ~150 pulls (lost 50/50 along the way). Nov 26–27: finished Version 7.2 main story (~3h), Odette/Vodyanitsa FINAL dailies, and resin.",
+      "next": "Novokitezhgrad is at 50%; continue exploration and Wingspan Peak for the 400-Primogem Where Kristall Roots Run Deep bonus by Jan 26, 2027. Check Version 7.3 limited events (A Study in Divergence closes Dec 28; Wind's Refrain Dec 31–Jan 18).",
       "customFields": {},
       "sortOrder": 1,
-      "updatedAt": "2026-12-22T06:36:49.000Z"
+      "updatedAt": "2026-12-28T08:17:51.000Z"
     },
     {
       "id": "aniimo",
@@ -234,11 +234,11 @@
       "id": "crimson",
       "name": "Crimson Desert",
       "tier": "main",
-      "progress": "Nov 30 late-night: resumed Crimson Desert for 1h30m (user-reported). No new named quest or campaign milestone reported. Last concrete story milestone: defeated Bastier Nov 8 and progressed around Demeniss with freeform exploration; expansion acquired Nov 1.",
-      "next": "Continue main campaign around Demeniss or explore at your own pace; no time-limited goal reported.",
+      "progress": "Dec 27–28: played Crimson Desert (~46m Sun Dec 27 + ~92m Mon Dec 28 through 03:17 EST; 7 Steam screenshots captured) and completed the Serpent Marsh (Master Jijeong) part of the MSQ (user-reported), alongside Timberdale Cliff/Gorge Ruins circuit puzzles. Prior milestone: resumed 1h30m Nov 30; defeated Bastier Nov 8 and explored Demeniss; expansion acquired Nov 1.",
+      "next": "Continue main campaign after Serpent Marsh (Master Jijeong) or explore at your own pace; no time-limited goal reported.",
       "customFields": {},
       "sortOrder": 3,
-      "updatedAt": "2026-12-01T07:31:58.186Z"
+      "updatedAt": "2026-12-28T08:17:51.000Z"
     },
     {
       "id": "pokopia",

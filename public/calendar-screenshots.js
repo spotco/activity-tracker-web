@@ -409,5 +409,40 @@ export const screenshots = [
     "key": "agy",
     "scene": "08",
     "date": "2026-12-28"
+  },
+  {
+    "key": "agy",
+    "scene": "09",
+    "date": "2026-12-29"
+  },
+  {
+    "key": "agy",
+    "scene": "10",
+    "date": "2026-12-30"
+  },
+  {
+    "key": "osphoto",
+    "scene": "07",
+    "date": "2026-12-30"
+  },
+  {
+    "key": "agy",
+    "scene": "11",
+    "date": "2026-12-30"
+  },
+  {
+    "key": "agy",
+    "scene": "12",
+    "date": "2026-12-30"
+  },
+  {
+    "key": "agy",
+    "scene": "13",
+    "date": "2026-12-31"
+  },
+  {
+    "key": "robeats",
+    "scene": "35",
+    "date": "2026-12-31"
   }
 ];

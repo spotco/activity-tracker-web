@@ -380,11 +380,11 @@
       "id": "uma",
       "name": "Umamusume",
       "tier": "secondary",
-      "progress": "Several new runner careers available",
+      "progress": "Dec 31: Did Narita Taishin + Grandmasters: Legacies Immortal (~4h multitasking, 18:00–22:00 EST; 4 Steam screenshots).",
       "next": "New runner career",
       "customFields": {},
       "sortOrder": 5,
-      "updatedAt": "2026-10-24T20:34:07.579Z"
+      "updatedAt": "2027-01-01T03:09:30.000Z"
     },
     {
       "id": "hki",
@@ -1286,6 +1286,22 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-31-umamusume-narita-taishin-grandmasters-240m",
+      "date": "2026-12-31",
+      "minutes": 240,
+      "domain": "gaming",
+      "category": "gaming",
+      "categoryId": "gaming",
+      "subject": "Umamusume — Narita Taishin + Grandmasters: Legacies Immortal (multitasking)",
+      "intention": "unclassified",
+      "plannedSessionId": null,
+      "displacedActivity": "",
+      "note": "User-reported ~4h (240m) Umamusume session on Thursday 2026-12-31 (~18:00–22:00 EST, multitasking): did Narita Taishin + Grandmasters: Legacies Immortal. User-reported duration, not machine-verified; avoid double-counting any overlapping UmamusumePrettyDerby.exe time in subsequent Dec 31 Windows foreground exports. 4 Dec 31 Umamusume Steam screenshots (15:41–15:55 EST) imported into calendar art.",
+      "customFields": {},
+      "createdAt": "2027-01-01T03:09:30.000Z",
+      "updatedAt": "2027-01-01T03:09:30.000Z"
+    },
     {
       "id": "foreground-20261223T0741-2026-12-31-agy-web",
       "date": "2026-12-31",

@@ -48,7 +48,7 @@ export const catalog = {
   "tailscale": {"scenes":["01","02"],"thumbs":["369452fe6683","efced67a9cfb"],"alternate":false},
   "telegram": {"scenes":["01","02"],"thumbs":["81f9a9f86b27","7e64aa22f6bb"],"alternate":false},
   "terminal": {"scenes":["01","02","03","04"],"thumbs":["f4a0523fa0c5","bfbf6097247f","d3a63f6a1465","267a669e17d2"],"alternate":true},
-  "uma": {"scenes":["01","02","03","04","05","06","07","08","09","10","11","12"],"thumbs":["c9e3afffac67","fddd7ecd3179","9c7b7667dcc1","671cdfef3d26","8a5d5ecdc0ad","877ba0bf2d8d","203aead1e3dd","5228f90ba97b","7fcaa859d40e","51fb1bf27ec5","aa9845bd58fc","6d7c724673cd"],"alternate":true},
+  "uma": {"scenes":["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16"],"thumbs":["c9e3afffac67","fddd7ecd3179","9c7b7667dcc1","671cdfef3d26","8a5d5ecdc0ad","877ba0bf2d8d","203aead1e3dd","5228f90ba97b","7fcaa859d40e","51fb1bf27ec5","aa9845bd58fc","6d7c724673cd","629746aec569","67b1062a73a9","1be242ea41c7","cad9631d77c9"],"alternate":true},
   "vag": {"scenes":["01","02","03","04","05"],"thumbs":["b3fbcdb4eacb","6436d77b04f5","115e4e80de1e","5a4ac6d7f745","2e5e5907aa0a"],"alternate":true},
   "windows": {"scenes":["01","02","03","04"],"thumbs":["878dfb307d73","3d707b28fdd9","3a068e06ce0e","ac07d193a47f"],"alternate":true},
   "x": {"scenes":["01","02","03"],"thumbs":["8c0289580d5e","dd40b28a44e6","1942d1817c14"],"alternate":true},

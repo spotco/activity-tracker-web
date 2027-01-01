@@ -539,7 +539,51 @@
       "date": "2026-12-29",
       "scene": "27.webp",
       "bytes": 773671
+    },
+    {
+      "sha256": "4141f1c859d79a9d659ea102ed735db1bcddcc4786a704b67ecf6114896f3bf1",
+      "appid": "3224770",
+      "key": "uma",
+      "game_name": "Umamusume: Pretty Derby",
+      "filename": "20261231154112_1.jpg",
+      "captured_at": "2026-12-31T15:41:12",
+      "date": "2026-12-31",
+      "scene": "13.webp",
+      "bytes": 378774
+    },
+    {
+      "sha256": "f5d17fb456431c91eae7fa8fbd322e45050eeb54c68c3ee4db719d5b4d0cffd0",
+      "appid": "3224770",
+      "key": "uma",
+      "game_name": "Umamusume: Pretty Derby",
+      "filename": "20261231154758_1.jpg",
+      "captured_at": "2026-12-31T15:47:58",
+      "date": "2026-12-31",
+      "scene": "14.webp",
+      "bytes": 466784
+    },
+    {
+      "sha256": "1c2d80fb836c2df38228155f52421891cfc6e194deeb6ba4c4d63e5ece1eddda",
+      "appid": "3224770",
+      "key": "uma",
+      "game_name": "Umamusume: Pretty Derby",
+      "filename": "20261231154811_1.jpg",
+      "captured_at": "2026-12-31T15:48:11",
+      "date": "2026-12-31",
+      "scene": "15.webp",
+      "bytes": 519851
+    },
+    {
+      "sha256": "c3b970b07d411658759c103ce41521040785fd8fae5a72dbe4d30e7b24f89854",
+      "appid": "3224770",
+      "key": "uma",
+      "game_name": "Umamusume: Pretty Derby",
+      "filename": "20261231155523_1.jpg",
+      "captured_at": "2026-12-31T15:55:23",
+      "date": "2026-12-31",
+      "scene": "16.webp",
+      "bytes": 238796
     }
   ],
-  "updated": "2026-12-29T03:05:27-05:00"
+  "updated": "2026-12-31T22:09:55-05:00"
 }

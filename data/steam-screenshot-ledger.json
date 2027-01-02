@@ -583,7 +583,106 @@
       "date": "2026-12-31",
       "scene": "16.webp",
       "bytes": 238796
+    },
+    {
+      "sha256": "b3682d4b1deace97a395c513444a6abbf9b8c44e8fa7d5612dbbbca9951b63c1",
+      "appid": "4025700",
+      "key": "heart",
+      "game_name": "Heartopia",
+      "filename": "20270101221241_1.jpg",
+      "captured_at": "2027-01-01T22:12:41",
+      "date": "2027-01-01",
+      "scene": "18.webp",
+      "bytes": 341553
+    },
+    {
+      "sha256": "36fbede097b160d3f7a0baff71629d8b472b40d0962de894587e2fe6715defa7",
+      "appid": "4025700",
+      "key": "heart",
+      "game_name": "Heartopia",
+      "filename": "20270101221510_1.jpg",
+      "captured_at": "2027-01-01T22:15:10",
+      "date": "2027-01-01",
+      "scene": "19.webp",
+      "bytes": 231322
+    },
+    {
+      "sha256": "f20dc296e1598e32a01bfac8c50d14bf95bf1f05fe2139287ebebc7a44e24c66",
+      "appid": "4025700",
+      "key": "heart",
+      "game_name": "Heartopia",
+      "filename": "20270101223326_1.jpg",
+      "captured_at": "2027-01-01T22:33:26",
+      "date": "2027-01-01",
+      "scene": "20.webp",
+      "bytes": 318220
+    },
+    {
+      "sha256": "f36152bc5e0a246ef7f923ef9e3c9fcb646e691c1a47453359ed4038c08cf3e1",
+      "appid": "4025700",
+      "key": "heart",
+      "game_name": "Heartopia",
+      "filename": "20270101223926_1.jpg",
+      "captured_at": "2027-01-01T22:39:26",
+      "date": "2027-01-01",
+      "scene": "21.webp",
+      "bytes": 231838
+    },
+    {
+      "sha256": "ff63f3554c38acdf277d9cc488ecea6ff494a3154ba3146cbc360a434d7f5337",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20270101232329_1.jpg",
+      "captured_at": "2027-01-01T23:23:29",
+      "date": "2027-01-01",
+      "scene": "26.webp",
+      "bytes": 484232
+    },
+    {
+      "sha256": "c4d61f1501d4dc5e6433932e1c533c1b41bd47f698bf042f55fcb84a5642ea43",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20270101232639_1.jpg",
+      "captured_at": "2027-01-01T23:26:39",
+      "date": "2027-01-01",
+      "scene": "27.webp",
+      "bytes": 501777
+    },
+    {
+      "sha256": "9afb9db47b07e4d49042e4f2625111d33edb89437e066cbf1b0e02d432002b9e",
+      "appid": "4126040",
+      "key": "aniimo",
+      "game_name": "Aniimo",
+      "filename": "20270101234647_1.jpg",
+      "captured_at": "2027-01-01T23:46:47",
+      "date": "2027-01-01",
+      "scene": "14.webp",
+      "bytes": 1118983
+    },
+    {
+      "sha256": "4078eacd15ce2866bd790d370bad4a68b542c25d5f5e13a780d900936e39c249",
+      "appid": "2526380",
+      "key": "soc",
+      "game_name": "Sword of Convallaria",
+      "filename": "20270102000909_1.jpg",
+      "captured_at": "2027-01-02T00:09:09",
+      "date": "2027-01-02",
+      "scene": "28.webp",
+      "bytes": 760414
+    },
+    {
+      "sha256": "cb38fef20594a905ef514c4ca929be16bfac1275827247e94fc28f59559ad636",
+      "appid": "4126040",
+      "key": "aniimo",
+      "game_name": "Aniimo",
+      "filename": "20270102010449_1.jpg",
+      "captured_at": "2027-01-02T01:04:49",
+      "date": "2027-01-02",
+      "scene": "15.webp",
+      "bytes": 825897
     }
   ],
-  "updated": "2026-12-31T22:09:55-05:00"
+  "updated": "2027-01-02T02:36:48-05:00"
 }

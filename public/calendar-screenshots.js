@@ -464,5 +464,50 @@ export const screenshots = [
     "key": "uma",
     "scene": "16",
     "date": "2026-12-31"
+  },
+  {
+    "key": "heart",
+    "scene": "18",
+    "date": "2027-01-01"
+  },
+  {
+    "key": "heart",
+    "scene": "19",
+    "date": "2027-01-01"
+  },
+  {
+    "key": "heart",
+    "scene": "20",
+    "date": "2027-01-01"
+  },
+  {
+    "key": "heart",
+    "scene": "21",
+    "date": "2027-01-01"
+  },
+  {
+    "key": "soc",
+    "scene": "26",
+    "date": "2027-01-01"
+  },
+  {
+    "key": "soc",
+    "scene": "27",
+    "date": "2027-01-01"
+  },
+  {
+    "key": "aniimo",
+    "scene": "14",
+    "date": "2027-01-01"
+  },
+  {
+    "key": "soc",
+    "scene": "28",
+    "date": "2027-01-02"
+  },
+  {
+    "key": "aniimo",
+    "scene": "15",
+    "date": "2027-01-02"
   }
 ];
